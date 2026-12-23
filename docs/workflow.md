@@ -73,3 +73,11 @@
 ## 跨阶段动画规则
 
 Skill 1 android-project-analysis 建立 [动画清单](../skills/android-project-analysis/references/motion.md)。Skill 2 figma-ai-redesign 在 B 保留唯一动画 ID 与所有引用，按动画 ID 交付新 Lottie JSON 或 GIF 和代码动效说明。Skill 3 figma-design-self-check 核对所有文件、动态预览与页面静帧。Skill 4 figma-design-acceptance 对照原件、播放条件及依赖验收。Skill 5 android-project-rebuild 接入新资源，独立实现播放、交互、结束回调与 RTL 适配，在对应页面及通知实际验证。
+
+## 视觉交付与开发验收
+
+- 沿用 A 的设计基准尺寸，不要求多屏幕适配。B 的全局设计系统和 Auto Layout 仅建议，缺少时不阻塞验收。
+- 强制独立导出图标、插画、背景等资源，核对外部依赖。所有可翻译文案独立可编辑，不得合图或转曲，仅固定 Logo 和不可翻译艺术字例外。设计侧无需逐语言出稿，开发侧实现多语言并验证长文本和原有 RTL。
+- 仅通知要求深色适配。分析与验收覆盖各通知模板的浅色和深色呈现，关注文字、图标、按钮和动画可读性。应用内无需深色适配。
+- 默认使用设备系统字体。仅设计师明确指定定制字体时要求其提供文件，稿件字体不代表定制要求。缺件时先用系统字体，阶段 MD 记录待补字体、字重、使用位置及回归项，继续开发。
+- 优先为新资源选用不同的语义名称。稳定 ID 与文件名分离，维护 ID、B 导出名和 Android 资源名的对应关系。动画包仍按 ANIM_ ID 独立交付，遵循[动画契约](../skills/android-project-analysis/references/motion.md)。

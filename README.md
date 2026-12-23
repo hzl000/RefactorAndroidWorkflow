@@ -14,7 +14,10 @@
 
 ## 设计师快速开始
 
-1. [下载 Skill 2 figma-ai-redesign 安装包](https://github.com/hzl000/RefactorAndroidWorkflow/raw/refs/heads/main/dist/figma-ai-redesign.zip)。解压后将整个 figma-ai-redesign 文件夹放在用户目录的 `.agents/skills/` 下，确保文件夹内直接包含 SKILL.md。重新打开 Codex 会话。
+1. 把以下请求发送给 Codex，安装后在下一轮使用 [Skill 2 figma-ai-redesign](skills/figma-ai-redesign)。
+
+   > 请使用 $skill-installer 从 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-ai-redesign 安装 figma-ai-redesign。若已安装，请先检查本地修改，再更新已有副本，避免重复安装。
+
 2. 准备 Python 3.9+，在 EX Mini 开启本地 MCP（127.0.0.1 端口 3846）。打开有复制权限的 A，切到含 INDEX 的设计页。
 3. 把下面的提示词和链接发给 Codex。若客户端菜单无法自动操作，手动创建一次文件副本并提供 A、B 两个链接。
 
@@ -28,17 +31,11 @@
 
 > 使用 $android-project-analysis 分析当前工程，建立原始 PRD 和功能映射，生成 Figma A，列出已有证据和未覆盖项。
 
-人工验收 A 后只向设计师提供 A 链接与设计侧安装包。源码、项目 PRD、私有映射、Figma 链接、签名、商业化配置和验收截图保存在项目私有空间。此仓库仅托管可复用规则与工具。
+人工验收 A 后只向设计师提供 A 链接与 Skill 2 figma-ai-redesign 的 GitHub 目录链接。源码、项目 PRD、私有映射、Figma 链接、签名、商业化配置和验收截图保存在项目私有空间。此仓库仅托管可复用规则与工具。
 
-## 维护安装包
+## 维护和更新
 
-更新 Skill 2 figma-ai-redesign 后，从仓库根目录重新打包并检查内容：
-
-```sh
-mkdir -p dist
-(cd skills && zip -r ../dist/figma-ai-redesign.zip figma-ai-redesign -x '*/__pycache__/*' '*.pyc' '*/.DS_Store')
-unzip -t dist/figma-ai-redesign.zip
-```
+直接维护 `skills/` 下的源文件。GitHub 安装使用当时的版本，已安装的副本不会自动更新。更新前检查用户目录的 `.agents/skills/` 和 `.codex/skills/` 中是否有同名技能，保留本地改动。视觉规范见[工作流](docs/workflow.md)和[设计侧规则](skills/figma-ai-redesign/SKILL.md)。
 
 ## 动画资源交接
 
