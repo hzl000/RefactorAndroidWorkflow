@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android 原项目分析"
+  short_description: "提取原项目功能规格、源码映射与可编辑的静态 Figma A 设计稿"
+  default_prompt: "使用 $android-project-analysis 分析当前 Android 项目并建立原始设计与功能基准。"

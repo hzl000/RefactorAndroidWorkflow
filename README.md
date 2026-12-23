@@ -1,0 +1,41 @@
+# RefactorAndroidWorkflow
+
+用 Codex 把成熟 Android 产品的现有界面整理为可编辑的 Figma A，设计师在副本 B 上改版。开发侧通过稳定的功能 ID 找回原有业务流程，按新设计独立实现并分阶段交付。
+
+[五阶段工作流](docs/workflow.md) · [公共规则](skills/android-project-analysis/references/common.md) · [功能 ID 契约](skills/android-project-analysis/references/actions.md) · [PDF 产品线规则](skills/android-project-analysis/references/pdf.md)
+
+| 阶段 | 执行方 | 产物 | 状态 |
+| --- | --- | --- | --- |
+| [Skill 1 android-project-analysis](skills/android-project-analysis) | 开发 | 原始 PRD、源码映射、Figma A | 已实现 |
+| [Skill 2 figma-ai-redesign](skills/figma-ai-redesign) | 设计 | Figma B、增量检查和续作进度 | 已实现 |
+| [Skill 3 figma-design-self-check](docs/workflow.md#skill-3--figma-design-self-check) | 设计 | 交付前全量自检报告 | 方案阶段 |
+| [Skill 4 figma-design-acceptance](docs/workflow.md#skill-4--figma-design-acceptance) | 开发 | 对照原 PRD 和映射的验收报告 | 方案阶段 |
+| [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
+
+## 设计师快速开始
+
+1. [下载 Skill 2 figma-ai-redesign 安装包](https://github.com/hzl000/RefactorAndroidWorkflow/raw/refs/heads/main/dist/figma-ai-redesign.zip)。解压后将整个 figma-ai-redesign 文件夹放在用户目录的 `.agents/skills/` 下，确保文件夹内直接包含 SKILL.md。重新打开 Codex 会话。
+2. 准备 Python 3.9+，在 EX Mini 开启本地 MCP（127.0.0.1 端口 3846）。打开有复制权限的 A，切到含 INDEX 的设计页。
+3. 把下面的提示词和链接发给 Codex。若客户端菜单无法自动操作，手动创建一次文件副本并提供 A、B 两个链接。
+
+> 使用 $figma-ai-redesign，以这个 Figma A 为基准创建独立副本，先按参考图重设计首页。保留原稿和全部功能映射，完成后给我 B 链接及检查结果。
+
+后续只需提供 B 链接和下一批设计要求。增量检查不能代替交付前全量自检。
+
+## 开发侧快速开始
+
+克隆仓库，将 `skills/android-project-analysis` 复制到用户目录的 `.agents/skills/`。准备 Android 工程、匹配的构建环境、ADB 模拟器、Python 3 和可读写 Figma 的 Codex 环境。在目标工程运行：
+
+> 使用 $android-project-analysis 分析当前工程，建立原始 PRD 和功能映射，生成 Figma A，列出已有证据和未覆盖项。
+
+人工验收 A 后只向设计师提供 A 链接与设计侧安装包。源码、项目 PRD、私有映射、Figma 链接、签名、商业化配置和验收截图保存在项目私有空间。此仓库仅托管可复用规则与工具。
+
+## 维护安装包
+
+更新 Skill 2 figma-ai-redesign 后，从仓库根目录重新打包并检查内容：
+
+```sh
+mkdir -p dist
+(cd skills && zip -r ../dist/figma-ai-redesign.zip figma-ai-redesign -x '*/__pycache__/*' '*.pyc' '*/.DS_Store')
+unzip -t dist/figma-ai-redesign.zip
+```
