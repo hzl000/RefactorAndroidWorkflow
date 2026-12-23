@@ -34,7 +34,7 @@
 
 ## Skill 3 · figma-design-self-check
 
-设计侧以原 A 索引为基准对照 B，检查缺失、改名、重复定义、断开的实例、遗漏状态、越界修改、旧视觉资源和占位内容。按节点列出预期、实际、定位和修复建议。修复后复检。无法判断的视觉资源标为待核实。
+仅使用 B 链接，自动定位 A 并核对冻结基准。无法读取 A 时进行有限检查并标明未完成的对照。阶段检查允许动画文件后补，交付前检查全部状态、功能、组件、资源导出、多语言、通知明暗和动效。只读，输出会话摘要及独立的版本化 MD 报告，复查上次遗留项。P0 功能和映射缺陷、P1 交付缺陷阻塞，P2 建议不阻塞。待核实按潜在等级判断。特殊提前交付保留真实结果。设计师确认后由 Skill 2 figma-ai-redesign 修复。视觉效果由产品验收，设计和开发侧均不检查视觉相似度或原始资源复用。
 
 ## Skill 4 · figma-design-acceptance
 
@@ -72,7 +72,7 @@
 
 ## 跨阶段动画规则
 
-Skill 1 android-project-analysis 建立 [动画清单](../skills/android-project-analysis/references/motion.md)。Skill 2 figma-ai-redesign 在 B 保留唯一动画 ID 与所有引用，按动画 ID 交付新 Lottie JSON 或 GIF 和代码动效说明。Skill 3 figma-design-self-check 核对所有文件、动态预览与页面静帧。Skill 4 figma-design-acceptance 对照原件、播放条件及依赖验收。Skill 5 android-project-rebuild 接入新资源，独立实现播放、交互、结束回调与 RTL 适配，在对应页面及通知实际验证。
+Skill 1 android-project-analysis 建立 [动画清单](../skills/android-project-analysis/references/motion.md)。Skill 2 figma-ai-redesign 在 B 保留唯一动画 ID 与所有引用，按动画 ID 交付新 Lottie JSON 或 GIF 和代码动效说明。Skill 3 figma-design-self-check 核对所有文件、动态预览与页面静帧。Skill 4 figma-design-acceptance 核对交付格式、播放条件及依赖。Skill 5 android-project-rebuild 接入新资源，独立实现播放、交互、结束回调与 RTL 适配，在对应页面及通知实际验证。
 
 ## 视觉交付与开发验收
 

@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | [Skill 1 android-project-analysis](skills/android-project-analysis) | 开发 | 原始 PRD、源码映射、Figma A | 已实现 |
 | [Skill 2 figma-ai-redesign](skills/figma-ai-redesign) | 设计 | Figma B、增量检查和续作进度 | 已实现 |
-| [Skill 3 figma-design-self-check](docs/workflow.md#skill-3--figma-design-self-check) | 设计 | 交付前全量自检报告 | 方案阶段 |
+| [Skill 3 figma-design-self-check](skills/figma-design-self-check) | 设计 | 阶段自检、交付前全量自检和 MD 报告 | 已实现 |
 | [Skill 4 figma-design-acceptance](docs/workflow.md#skill-4--figma-design-acceptance) | 开发 | 对照原 PRD 和映射的验收报告 | 方案阶段 |
 | [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
 
@@ -36,13 +36,14 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-proje
 
 ## 设计侧使用指南
 
-安装并打开 EX Mini，开启本地 MCP。然后将下面三段提示词依次发给 Codex，替换【】中的内容。
+安装并打开 EX Mini，开启本地 MCP。然后将下面四段提示词依次发给 Codex，替换【】中的内容。
 
-**1. 安装或更新 Skill 2 `figma-ai-redesign`**
+**1. 一次安装或更新 Skill 2 `figma-ai-redesign` 和 Skill 3 `figma-design-self-check`**
 
 ```text
-请使用 $skill-installer 安装以下 Skill。如果已安装，请保留本地修改并更新现有副本。
+请使用 $skill-installer 安装以下两个独立 Skill。如果已安装，请保留本地修改并更新现有副本。
 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-ai-redesign
+https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-self-check
 请检查运行环境和 EX Mini 连接，需要我协助时告诉我。
 ```
 
@@ -63,6 +64,16 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-ai-rede
 ```
 
 换会话后重复第 3 步即可。
+
+**4. 交付前自检**
+
+```text
+使用 $figma-design-self-check 对【Figma B 链接】进行交付自检。
+请自动定位原稿，核对全部映射和我提供的交付资源。
+不要修改设计稿。请给我会话摘要和独立 MD 报告，列出需要确认的问题。
+```
+
+设计过程中可将“交付自检”换成“阶段自检”，指定本次模块。设计师确认后，再请 Skill 2 `figma-ai-redesign` 按报告中的指定编号修复，完成后重复第 4 步。
 
 **交付给开发侧**
 
