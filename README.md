@@ -39,3 +39,9 @@ mkdir -p dist
 (cd skills && zip -r ../dist/figma-ai-redesign.zip figma-ai-redesign -x '*/__pycache__/*' '*.pyc' '*/.DS_Store')
 unzip -t dist/figma-ai-redesign.zip
 ```
+
+## 动画资源交接
+
+[动画映射规范](skills/android-project-analysis/references/motion.md) · [交付包检查脚本](skills/figma-ai-redesign/scripts/check_delivery.py)
+
+Skill 1 android-project-analysis 保留页面静帧，在 ANIMATIONS 分区集中预览并标记引用。Skill 2 figma-ai-redesign 保护动画 ID，交付 B 链接和包含 animations/ 的 ZIP。Lottie 使用新 JSON，通知 GIF 使用新多帧 GIF，代码动效附说明。GIF 交付检查需 Pillow。仅格式检查不能替代 Android 实际播放验收。

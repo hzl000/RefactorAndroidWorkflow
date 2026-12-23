@@ -29,7 +29,7 @@ def main():
     current=run(b)
     state=current['state']
     if args.op=='inspect':
-        print(json.dumps(dict(progress=state and state['progress'],rev=state and state['rev'],counts={k:len(v) for k,v in current['signature'].items()},errors=current['errors'],missing=current['missing']),ensure_ascii=False))
+        print(json.dumps(dict(motions=current['signature']['motions'],progress=state and state['progress'],rev=state and state['rev'],counts={k:len(v) for k,v in current['signature'].items()},errors=current['errors'],missing=current['missing']),ensure_ascii=False))
         return
     params={'b':b}
     if args.op=='init':

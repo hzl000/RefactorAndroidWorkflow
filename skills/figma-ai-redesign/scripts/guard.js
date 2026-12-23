@@ -54,7 +54,42 @@ for(const n of all){
  nodes[n.id]=row;actions.push(raw)
 }
 links.sort();actions.sort()
-const signature={owners,actions,links}
+// Motion contract v1
+const motions=JSON.parse(index.getSharedPluginData(ns,'motions')||'[]')
+const byId=new Map(motions.map(m=>[m.id,m]))
+if(byId.size!==motions.length)errors.push('重复动画定义')
+const required=new Set()
+for(const m of motions){
+ if(!/^ANIM_[a-zA-Z0-9_]+$/.test(m.id)||!['json','gif','code'].includes(m.format)||!m.uses.length)errors.push(['动画规格',m.id])
+ required.add(m.id)
+ for(const name of m.uses){
+  const token=key([m.id,name])
+  if(required.has(token))errors.push(['引用需固定槽位',token])
+  required.add(token)
+ }
+}
+const motionNodes={}
+for(const n of page.findAll(x=>/^(USE_)?ANIM_[a-zA-Z0-9_]+$/.test(x.name)||x.getSharedPluginData(ns,'motion'))){
+ let p=n.parent,inside=false
+ while(p&&p!==page&&p.name!=='ANIMATIONS'&&!owner(p)){
+  if(p.type==='INSTANCE')inside=true
+  p=p.parent
+ }
+ if(inside)continue
+ const def=p&&p.name==='ANIMATIONS',prefix=def?'':'USE_'
+ let id=n.getSharedPluginData(ns,'motion')
+ const old=state&&state.motionNodes&&state.motionNodes[n.id]
+ if(!id&&old&&n.name===prefix+old&&op==='repair'){id=old;n.setSharedPluginData(ns,'motion',id)}
+ const token=def?id:key([id,p&&owner(p)])
+ if(!byId.has(id)||!required.delete(token)||(old&&old!==id)){errors.push(['动画引用异常',n.id,id]);continue}
+ if(n.name!==prefix+id&&op==='repair'&&old===id)n.name=prefix+id
+ if(n.name!==prefix+id)errors.push(['动画名称',n.id,id])
+ if(def&&!n.findOne?.(x=>x.name==='Preview'&&x.fills&&Array.isArray(x.fills)&&x.fills.some(f=>f.type==='IMAGE'&&f.imageHash)))errors.push(['动画缺预览',id])
+ motionNodes[n.id]=id
+}
+for(const t of required)errors.push(['缺动画',t])
+if(state&&key(state.motions||[])!==key(motions))errors.push('动画基准发生变化')
+const signature={owners,actions,links,motions}
 if(op==='inspect')return {file,signature,errors,missing:[...remaining],state}
 if(op==='init'){
  if(key(signature)!==key(request.baseline))errors.push('副本与 A 不一致')
@@ -67,7 +102,7 @@ if(op==='init'||op==='save'){
  if(op==='save' && state.rev!==request.rev)throw Error('进度已更新，请重新读取')
  const rows=Object.entries(nodes),parts=Math.ceil(rows.length/100)
  for(let i=0;i<parts;i++)write('slots'+i,Object.fromEntries(rows.slice(i*100,i*100+100)))
- const next={a:request.a,b:file,parts,owners,links,rev:state?state.rev+1:1,progress:request.progress||{}}
+ const next={a:request.a,b:file,parts,owners,links,motions,motionNodes,rev:state?state.rev+1:1,progress:request.progress||{}}
  write('state',next)
 }
-return {ok:true,count:actions.length,owners:owners.length,links:links.length,state:JSON.parse(read('state')).progress}
+return {ok:true,motions:motions.length,uses:Object.keys(motionNodes).length-motions.length,count:actions.length,owners:owners.length,links:links.length,state:JSON.parse(read('state')).progress}

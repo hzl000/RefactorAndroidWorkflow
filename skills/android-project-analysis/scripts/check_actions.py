@@ -16,6 +16,21 @@ if expected != observed:
     errors.append({"缺失": list((expected - observed).elements()), "多出": list((observed - expected).elements())})
 if {row[2] for row in expected} != set(mapping["actions"]):
     errors.append("标识与源码映射键不一致")
+motion_path = root / "ANIMATION_MAP.json"
+if motion_path.exists() or audit.get("motions"):
+    import hashlib
+    private = json.loads(motion_path.read_text()) if motion_path.exists() else []
+    public = [{k: row[k] for k in ("id","format","title","play","uses")} for row in private]
+    if public != audit.get("motions") or len(audit.get("motionNodes", {})) != sum(1+len(r["uses"]) for r in public):
+        errors.append("动画清单与回读不符")
+    for row in private:
+        if row["format"] != "code":
+            asset = Path(row["asset"])
+            if not asset.is_file() or hashlib.sha256(asset.read_bytes()).hexdigest() != row["sha256"]:
+                errors.append([row["id"], "动画原件异常"])
+        if not row["source"] or any(not Path(s["path"]).is_file() or not 1 <= s["line"] <= len(Path(s["path"]).read_text().splitlines()) for s in row["source"]):
+            errors.append([row["id"], "动画源码定位异常"])
+    print(f"动画定义 {len(public)}，引用 {sum(len(r['uses']) for r in public)}")
 pending = []
 for key, action in mapping["actions"].items():
     source = action["source"]

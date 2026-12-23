@@ -69,3 +69,7 @@
 2. 更新 docs/stages/P01.md 和 docs/PROGRESS.md，记录预定 Tag、APK 路径及校验值、测试结果、遗留问题、开发状态、人工验收状态和下一步。决策写入 DECISIONS.md，问题写入 ISSUES.md，需求变化写入需求变更记录。
 3. 仅提交本阶段相关源码和记录，给该提交打本地 Tag，如 stage/P01-r1。校验 Tag 指向及 APK 校验值，将提交哈希与 Tag 写入归档清单。修复后递增修订号，保留旧 Tag。中断恢复时先核对已有提交、Tag 和产物，补齐缺项。
 4. 人工待验收不阻塞下一阶段。局部阻塞记录影响并继续独立模块。新会话先读进度、决策、问题和阶段记录，再对照相关 PRD、变更及 Git 状态恢复。最终执行完整功能及商业化回归，交付完整项目、APK 和验证记录。
+
+## 跨阶段动画规则
+
+Skill 1 android-project-analysis 建立 [动画清单](../skills/android-project-analysis/references/motion.md)。Skill 2 figma-ai-redesign 在 B 保留唯一动画 ID 与所有引用，按动画 ID 交付新 Lottie JSON 或 GIF 和代码动效说明。Skill 3 figma-design-self-check 核对所有文件、动态预览与页面静帧。Skill 4 figma-design-acceptance 对照原件、播放条件及依赖验收。Skill 5 android-project-rebuild 接入新资源，独立实现播放、交互、结束回调与 RTL 适配，在对应页面及通知实际验证。

@@ -24,3 +24,11 @@ description: Skill 2 figma-ai-redesign。设计师使用 Codex 将带 androidUI 
 - 保存前重新 inspect 核对 rev，若变化则合并他人进度再检查。临时 UTF-8 JSON 示例：
   `{"done":["STATE_Home_All"],"style":"薄荷绿，圆角搜索框","issues":[],"next":"首页空状态"}`。done 仅列完成的归属，未完成项为其余归属，可增列 pending。不要写入源码、个人信息或凭据。
 - 执行 `python3 scripts/ex_guard.py save "B链接" --rev 1 --progress "进度.json"`，用实际版本号。再 inspect 确认持久化。下次只需 B 链接。设计完成后提示使用 Skill 3 figma-design-self-check 交付自检。开发侧 Skill 4 figma-design-acceptance 独立验收。
+
+## 动画重设计与交付
+
+inspect 输出 motions。先查看 ANIMATIONS 分区，按动画 ID 汇总使用点，复用资源只设计一次。保留 INDEX、卡片 ANIM_ 名称、静帧 USE_ANIM_ 名称、androidUI.motion 元数据、Preview 动态填充和页面关联。不得把演示 GIF 当作 Lottie 成品。保留触发条件、循环、镜像、交互与结束行为。设计师提供新动画后同步更新 B 的预览和所有关联静帧。旧稿若无动画清单，先确认是否需从更新后的 A 建立新副本，避免覆盖已有设计。
+
+- Lottie 交付新的自包含 JSON，RemoteViews 原 GIF 交付新多帧 GIF。代码动效在 B 按 ID 说明时序、关键帧及参数。压缩包根目录下为 animations/，每个文件按 ID 加 .json 或 .gif 命名。
+- 进度 JSON 的 animations 按 ID 记录待设计、待交付、已交付或待复核，以及文件名、摘要和代码动效说明。缺件不阻塞其他模块，不可标为已完成。save 时合并已有进度。
+- 在 EX Mini 打开 B，运行 `python3 scripts/check_delivery.py "B链接" "动画包.zip"`。GIF 检查需当前 Python 环境安装 Pillow。核对结构、文件名、重复、漏项、格式及多帧，按 notesRequired 逐项核对说明。检查不能证明资源已经重新设计或在 Android 正常播放。交付 B 链接和动画包，交由 Skill 3 figma-design-self-check 和 Skill 4 figma-design-acceptance 后续复核。
