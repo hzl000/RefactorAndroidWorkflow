@@ -19,22 +19,26 @@ def run(f,op='inspect',**kw):
     return result
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('op',choices=['inspect','init','check','repair','save'])
+    parser.add_argument('op',choices=['inspect','init','migrate','check','repair','save'])
     parser.add_argument('link')
     parser.add_argument('--original')
     parser.add_argument('--progress',type=pathlib.Path)
     parser.add_argument('--rev',type=int)
+    parser.add_argument('--reopen',action='append',default=[])
     args=parser.parse_args()
     b=file(args.link)
     current=run(b)
     state=current['state']
     if args.op=='inspect':
-        print(json.dumps(dict(motions=current['signature']['motions'],progress=state and state['progress'],rev=state and state['rev'],counts={k:len(v) for k,v in current['signature'].items()},errors=current['errors'],missing=current['missing']),ensure_ascii=False))
+        print(json.dumps(dict(needsMigration=current['needsMigration'],motions=current['signature']['motions'],progress=state and state['progress'],rev=state and state['rev'],counts={k:len(v) for k,v in current['signature'].items()},errors=current['errors'],missing=current['missing']),ensure_ascii=False))
         return
     params={'b':b}
-    if args.op=='init':
+    if args.op in ('init','migrate'):
         a=file(args.original or '')
-        if not a or a==b or state:raise ValueError('需要不同的原稿与未初始化的新副本')
+        if not a or a==b:raise ValueError('需要不同的原稿和副本')
+        if args.op=='init' and state:raise ValueError('已初始化')
+        if args.op=='migrate' and (not current['needsMigration'] or state['a']!=a or state['b']!=b):
+            raise ValueError('仅允许用原始 A 迁移旧版 B')
         src=run(a)
         if src['state'] or src['errors'] or src['missing'] or src['signature']!=current['signature']:raise ValueError('原稿异常或副本不匹配')
         params.update(a=a,baseline=src['signature'])
@@ -45,7 +49,7 @@ def main():
             if args.rev!=state['rev'] or not args.progress:raise ValueError('重新读取进度和版本')
             progress=json.loads(args.progress.read_text())
             if not isinstance(progress,dict) or not {'done','style','issues','next'}<=progress.keys():raise ValueError('进度字段不完整')
-            params.update(rev=args.rev,progress=progress)
+            params.update(rev=args.rev,progress=progress,reopen=args.reopen)
     result=run(b,args.op,**params)
     print(json.dumps(result,ensure_ascii=False))
     if not result['ok']:raise SystemExit(1)

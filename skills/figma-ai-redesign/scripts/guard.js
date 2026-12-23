@@ -21,6 +21,22 @@ const roots=page.findAll(n=>!!owner(n))
 const owners=roots.map(n=>owner(n)).sort(), errors=[], actions=[], links=[], nodes={}
 if(!owners.length || new Set(owners).size!==owners.length)errors.push('归属重复或缺失')
 for(const n of roots)if(owner(n)!==n.name)errors.push(['归属改名',n.id])
+// Freeze A's logical bindings separately from the editable INDEX and live slots.
+const frozenRead=k=>page.getSharedPluginData('redesignBaselineV1',k)
+const manifest=frozenRead('manifest')
+const migrating=op==='migrate'
+const needsMigration=!!state&&!state.frozen&&!manifest
+if(state && (state.b!==file||!state.a||state.a===file))errors.push('进度身份冲突')
+if(migrating&&!needsMigration)throw Error('不能重建已冻结的基准')
+if(state && !needsMigration){
+ if(!state.frozen||!manifest)throw Error('基准损坏，请恢复备份')
+ const info=JSON.parse(manifest),frozen=[]
+ if(info.a!==state.a||info.b!==file||!Number.isInteger(info.parts)||info.parts<1)throw Error('基准身份错误')
+ for(let i=0;i<info.parts;i++)frozen.push(...JSON.parse(frozenRead('actions'+i)))
+ if(frozen.length!==info.count||key(frozen)!==key([...expected].sort()))errors.push('INDEX 与原始功能清单不一致')
+}else if(!state&&manifest)throw Error('副本进度缺失，禁止重新初始化')
+if(needsMigration&&!migrating)errors.push('旧版副本需与 A 核对后迁移')
+if(op==='repair'&&errors.length)return {ok:false,errors}
 const previous={}
 if(state)for(let i=0;i<state.parts;i++)Object.assign(previous,JSON.parse(read('slots'+i)))
 const all=page.findAll(n=>n.type==='INSTANCE'||n.name.startsWith('ACTION_')||n.getSharedPluginData(ns,'binding')||previous[n.id])
@@ -90,19 +106,43 @@ for(const n of page.findAll(x=>/^(USE_)?ANIM_[a-zA-Z0-9_]+$/.test(x.name)||x.get
 for(const t of required)errors.push(['缺动画',t])
 if(state&&key(state.motions||[])!==key(motions))errors.push('动画基准发生变化')
 const signature={owners,actions,links,motions}
-if(op==='inspect')return {file,signature,errors,missing:[...remaining],state}
-if(op==='init'){
- if(key(signature)!==key(request.baseline))errors.push('副本与 A 不一致')
-}else{
+if(state){
  if(key(owners)!==key(state.owners))errors.push('状态或共享定义变化')
  if(key(links)!==key(state.links))errors.push('组件关联变化')
 }
+if(op==='inspect')return {file,signature,errors,missing:[...remaining],state,needsMigration}
+const freeze=op==='init'||migrating
+if(freeze&&key(signature)!==key(request.baseline))errors.push('副本与 A 不一致')
 if(errors.length||remaining.size)return {ok:false,errors,missing:[...remaining]}
-if(op==='init'||op==='save'){
- if(op==='save' && state.rev!==request.rev)throw Error('进度已更新，请重新读取')
+if(freeze||op==='save'){
+ const current=read('state')
+ if((state && (!current||JSON.parse(current).rev!==state.rev))||(!state&&current))throw Error('进度冲突')
+ let progress=state?state.progress:{}
+ if(op==='save'){
+  if(state.rev!==request.rev)throw Error('进度已更新，请重新读取')
+  const incoming=request.progress
+  const list=v=>Array.isArray(v)&&new Set(v).size===v.length&&v.every(x=>owners.includes(x))
+  if(!incoming||!list(incoming.done)||!Array.isArray(incoming.issues)||typeof incoming.style!=='string'||typeof incoming.next!=='string')throw Error('进度类型错误、重复或未知归属')
+  const removed=(progress.done||[]).filter(x=>!incoming.done.includes(x))
+  if(key(removed.sort())!==key((request.reopen||[]).slice().sort()))throw Error('撤销完成项需逐项指定 --reopen')
+  progress={...progress,...incoming}
+  if(progress.pending&&(!list(progress.pending)||progress.pending.some(x=>progress.done.includes(x))))throw Error('待办与完成项冲突')
+  for(const field of ['animations','visualChecks']){
+   if(incoming[field]!==undefined){
+    if(!incoming[field]||typeof incoming[field]!=='object'||Array.isArray(incoming[field]))throw Error('需按 ID 保存记录')
+    progress[field]={...state.progress[field],...incoming[field]}
+   }
+  }
+ }
  const rows=Object.entries(nodes),parts=Math.ceil(rows.length/100)
+ const next={a:request.a,b:file,parts,owners,links,motions,motionNodes,frozen:true,rev:state?state.rev+1:1,progress}
+ if(freeze){
+  if(frozenRead('manifest'))throw Error('已有冻结基准')
+  const saveBase=(k,v)=>page.setSharedPluginData('redesignBaselineV1',k,key(v))
+  for(let i=0;i<parts;i++)saveBase('actions'+i,actions.slice(i*100,i*100+100))
+  saveBase('manifest',{a:request.a,b:file,count:actions.length,parts})
+ }
  for(let i=0;i<parts;i++)write('slots'+i,Object.fromEntries(rows.slice(i*100,i*100+100)))
- const next={a:request.a,b:file,parts,owners,links,motions,motionNodes,rev:state?state.rev+1:1,progress:request.progress||{}}
  write('state',next)
 }
 return {ok:true,motions:motions.length,uses:Object.keys(motionNodes).length-motions.length,count:actions.length,owners:owners.length,links:links.length,state:JSON.parse(read('state')).progress}

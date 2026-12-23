@@ -41,4 +41,10 @@
 
 [动画映射规范](skills/android-project-analysis/references/motion.md) · [交付包检查脚本](skills/figma-ai-redesign/scripts/check_delivery.py)
 
-Skill 1 android-project-analysis 保留页面静帧，在 ANIMATIONS 分区集中预览并标记引用。Skill 2 figma-ai-redesign 保护动画 ID，交付 B 链接和包含 animations/ 的 ZIP。Lottie 使用新 JSON，通知 GIF 使用新多帧 GIF，代码动效附说明。GIF 交付检查需 Pillow。仅格式检查不能替代 Android 实际播放验收。
+Skill 1 android-project-analysis 保留页面静帧，在 ANIMATIONS 分区集中预览并标记引用。Skill 2 figma-ai-redesign 保护动画 ID，交付 B 链接和包含 animations/ 的 ZIP。Lottie 使用新 JSON，通知 GIF 使用新多帧 GIF，代码动效附说明。GIF 和含内嵌图片的 Lottie 交付检查需 Pillow。仅格式检查不能替代 Android 实际播放验收。
+
+## Skill 2 figma-ai-redesign 旧副本迁移
+
+首次打开提示 `needsMigration` 时，在 EX Mini 同时打开原始 A 和旧 B。请 Codex 在 Skill 目录运行 `python3 scripts/ex_guard.py migrate "B链接" --original "A链接"`，再运行 check。核对通过才会建立独立功能基准，保留已有进度。新副本首次初始化时自动建立。
+
+维护者可在仓库根目录运行 `node tests/guard.cjs` 和 `python3 tests/delivery.py` 做离线回归。

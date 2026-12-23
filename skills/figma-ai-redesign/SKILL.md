@@ -10,9 +10,11 @@ description: Skill 2 figma-ai-redesign。设计师使用 Codex 将带 androidUI 
 ## 识别与复制
 
 1. 在 EX Mini 打开指定链接，切到含唯一 INDEX 的设计页。使用 Python 3.9+ 在本技能目录运行下列命令，链接整体加引号。脚本通过本机 3846 接口执行 Figma Plugin API。不可用时先检查客户端及本地 MCP。无读写能力时明确说明，不能假装已改稿。
-2. 运行 `python3 scripts/ex_guard.py inspect "链接"`。有 rev 表示已初始化，核对进度后对 B 运行 check，直接续作。没有 rev 的输入一律只读。发现缺失、错误、身份不符时先处理异常。
+2. 运行 `python3 scripts/ex_guard.py inspect "链接"`。有 rev 表示已初始化，核对进度后对 B 运行 check，直接续作。没有 rev 的输入一律只读。若 needsMigration 为 true，先打开原始 A 和旧 B，执行 `python3 scripts/ex_guard.py migrate "B链接" --original "A链接"`。只对身份、映射一致的旧副本执行一次，迁移后复查 progress 和 check。找不到原稿时请提供原始 A 链接，禁止从当前 B 反推基准。发现缺失、错误、身份不符时先处理异常。
 3. 首次从 A 开始，优先通过可用的客户端界面自动执行 Figma 文件菜单「创建副本」，核对新文件链接与 A 不同。不使用节点克隆、分支或重建代替。若无法操作菜单或没有复制权限，请设计师在有权限的账户创建独立副本并提供 B 链接。若已明确提供 A、B，直接使用该副本。已有副本时避免重复复制。
 4. 两份文件同时打开，执行 `python3 scripts/ex_guard.py init "B链接" --original "A链接"`。仅当文件身份不同且动作、状态及实例关系一致时才初始化。失败时停止修改，保留原基准。每次设计写入都重新确认目标标签，Plugin API 编辑代码开头强制检查 figma.fileKey 等于已初始化 B 的文件键且不同于 A。绝不在 A 上试写。
+
+首次初始化或迁移时，在 B 的设计页单独冻结 A 的逻辑绑定。保留 INDEX、页面共享数据 redesignBaselineV1 和进度数据 redesignV1。发现不一致时从原稿或可靠备份恢复，禁止修改基准绕过检查。
 
 ## 视觉设计与资源交付
 
@@ -32,7 +34,7 @@ description: Skill 2 figma-ai-redesign。设计师使用 Codex 将带 androidUI 
 - 每批修改后运行 `python3 scripts/ex_guard.py check "B链接"`。结构扫描覆盖设计页，视觉增量检查针对本批及受影响的实例，导出截图核对可见性、裁切、状态差异和入口可达性。检查通过不代表视觉或业务全部正确。
 - 仅同一节点单路标识损坏且无冲突时运行 `python3 scripts/ex_guard.py repair "B链接"`，再 check。重复、误删、跨归属、解除组件或两路均损坏时，按备份恢复受影响部分并重新检查。无法唯一判定则撤回本批改动、记录问题，禁止猜测。不可将原稿整份覆盖到已有设计的 B。
 - 保存前重新 inspect 核对 rev，若变化则合并他人进度再检查。临时 UTF-8 JSON 示例：
-  `{"done":["STATE_Home_All"],"style":"薄荷绿，圆角搜索框","issues":[],"next":"首页空状态"}`。done 仅列完成的归属，未完成项为其余归属，可增列 pending。不要写入源码、个人信息或凭据。
+  `{"done":["STATE_Home_All"],"style":"薄荷绿，圆角搜索框","issues":[],"next":"首页空状态"}`。done 必须包含历次完成的真实归属，无重复。pending 可选，不与 done 重叠。明确退回重做时，每项加一个 `--reopen STATE_Home_All` 之类的参数。保留未解决的 issues。visualChecks 用归属名记录每批检查结果，animations 按动画 ID 记录，修改单项时保留已有字段。不要写入源码、个人信息或凭据。
 - 执行 `python3 scripts/ex_guard.py save "B链接" --rev 1 --progress "进度.json"`，用实际版本号。再 inspect 确认持久化。下次只需 B 链接。设计完成后提示使用 Skill 3 figma-design-self-check 交付自检。开发侧 Skill 4 figma-design-acceptance 独立验收。
 
 ## 动画重设计与交付
@@ -41,4 +43,4 @@ inspect 输出 motions。先查看 ANIMATIONS 分区，按动画 ID 汇总使用
 
 - Lottie 交付新的自包含 JSON，RemoteViews 原 GIF 交付新多帧 GIF。代码动效在 B 按 ID 说明时序、关键帧及参数。压缩包根目录下为 animations/，每个文件按 ID 加 .json 或 .gif 命名。
 - 进度 JSON 的 animations 按 ID 记录待设计、待交付、已交付或待复核，以及文件名、摘要和代码动效说明。缺件不阻塞其他模块，不可标为已完成。save 时合并已有进度。
-- 在 EX Mini 打开 B，运行 `python3 scripts/check_delivery.py "B链接" "动画包.zip"`。GIF 检查需当前 Python 环境安装 Pillow。核对结构、文件名、重复、漏项、格式及多帧，按 notesRequired 逐项核对说明。检查不能证明资源已经重新设计或在 Android 正常播放。交付 B 链接和动画包，交由 Skill 3 figma-design-self-check 和 Skill 4 figma-design-acceptance 后续复核。
+- 在 EX Mini 打开 B，运行 `python3 scripts/check_delivery.py "B链接" "动画包.zip"`。GIF 和带内嵌图片的 Lottie 检查需当前 Python 环境安装 Pillow。先执行完整映射检查，再验证图层、预合成引用和内嵌图片。核对结构、文件名、重复、漏项、格式及多帧，按 notesRequired 逐项核对说明。检查不能证明资源已经重新设计或在 Android 正常播放。交付 B 链接和动画包，交由 Skill 3 figma-design-self-check 和 Skill 4 figma-design-acceptance 后续复核。
