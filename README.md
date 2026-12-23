@@ -14,16 +14,53 @@
 
 ## 设计师快速开始
 
-1. 把以下请求发送给 Codex，安装后在下一轮使用 [Skill 2 figma-ai-redesign](skills/figma-ai-redesign)。
+开发侧提供 Figma A 原稿链接和本页即可。设计师只需 [Skill 2 figma-ai-redesign](skills/figma-ai-redesign)，无需源码、PRD 或其他开发侧 Skill。以下三段分轮发给 Codex。
 
-   > 请使用 $skill-installer 从 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-ai-redesign 安装 figma-ai-redesign。若已安装，请先检查本地修改，再更新已有副本，避免重复安装。
+**连接方式**　EX Mini 是第三方 Figma 增强客户端。本工作流优先使用它提供的本地接口，减少对 Figma 官方 MCP 的调用。当前自动检查、进度保存和动画包核对脚本依赖 EX Mini。请先启动客户端并开启本地 MCP。仅使用官方 MCP 的完整流程尚未验证，不能直接把官方端口填给这些脚本。
 
-2. 准备 Python 3.9+，在 EX Mini 开启本地 MCP（127.0.0.1 端口 3846）。打开有复制权限的 A，切到含 INDEX 的设计页。
-3. 把下面的提示词和链接发给 Codex。若客户端菜单无法自动操作，手动创建一次文件副本并提供 A、B 两个链接。
+### 第一步 · 安装并检查环境
 
-> 使用 $figma-ai-redesign，以这个 Figma A 为基准创建独立副本，先按参考图重设计首页。保留原稿和全部功能映射，完成后给我 B 链接及检查结果。
+```text
+请用 $skill-installer 从以下 GitHub 目录安装 figma-ai-redesign。
+https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-ai-redesign
+如果已安装，请先检查本地修改，再更新已有副本，避免重复安装。
+请检查 Python 3.9+、Pillow 和 EX Mini 本地连接，在技能目录运行 python3 scripts/ex_guard.py doctor。
+如果端口不一致，请根据 EX Mini 显示的实际 MCP 地址配置并重试。无法确定时请向我询问端口号。
+```
 
-后续只需提供 B 链接和下一批设计要求。增量检查不能代替交付前全量自检。
+### 第二步 · 复制原稿并核对映射
+
+在 EX Mini 打开有复制权限的原稿，切到包含 INDEX 的设计页。把提示词里的占位内容换成原稿链接。
+
+```text
+使用 $figma-ai-redesign，Figma A 原稿链接为【粘贴 A 链接】。
+保持原稿只读，创建独立的 Figma B。核对页面、状态、功能 ID、共享组件和动画引用。
+告诉我 B 的链接、检查结果及待处理项。先不要改版，等我提供参考图和设计要求。
+```
+
+若 Codex 无法操作文件菜单，在 Figma 文件菜单点一次「创建副本」，将 A、B 两个链接发给 Codex，继续初始化已有副本。不要重复复制。
+
+### 第三步 · 分模块设计和续作
+
+```text
+使用 $figma-ai-redesign 继续设计 Figma B【粘贴 B 链接】。
+先读取已有进度，按【参考图或风格描述】重设计【页面或模块】。
+保留功能、状态、共享组件和动画映射。每批检查后把进度、待处理项及下一步保存到 B。
+```
+
+后续换会话时重复第三步即可。交付 B 链接、按 ID 命名的动画资源包和代码动效说明。仅明确指定自定义字体时提供对应字体文件。增量检查不能代替交付前的全量自检。
+
+### EX Mini 端口不一致怎么办
+
+请以设计师电脑上 EX Mini 显示的本地 MCP 地址为准，提供端口号即可。脚本使用本机回环地址的 HTTP API，不能把整个 MCP URL 填入端口配置。
+
+| 优先级 | 来源 | 适用情况 |
+| --- | --- | --- |
+| 1 | 环境变量 `EX_MINI_PORT` | 临时指定，需传给运行脚本的进程 |
+| 2 | 用户目录下的 `.config/figma-ai-redesign/port` | 跨会话使用，文件只写实际端口数字 |
+| 3 | `3846` | 未配置时的回退值 |
+
+更改后在 Skill 目录运行 `python3 scripts/ex_guard.py doctor`。该命令只读检查连接，不探测其他端口，不代表已经拥有文件写入权限。若仍不通，检查 EX Mini 是否启动、MCP 是否开启，以及环境变量是否覆盖了配置文件。
 
 ## 开发侧快速开始
 

@@ -9,7 +9,9 @@ description: Skill 2 figma-ai-redesign。设计师使用 Codex 将带 androidUI 
 
 ## 识别与复制
 
-1. 在 EX Mini 打开指定链接，切到含唯一 INDEX 的设计页。使用 Python 3.9+ 在本技能目录运行下列命令，链接整体加引号。脚本通过本机 3846 接口执行 Figma Plugin API。不可用时先检查客户端及本地 MCP。无读写能力时明确说明，不能假装已改稿。
+EX Mini 是第三方 Figma 增强客户端。优先使用它的本地接口，减少官方 MCP 调用。当前 Python 脚本依赖 EX Mini HTTP API，官方 MCP 地址不能作为兼容替代。若只有官方 MCP，明确告知哪些检查无法执行，不要把未核验的稿件标为通过。
+
+1. 在 EX Mini 打开指定链接，切到含唯一 INDEX 的设计页。使用 Python 3.9+ 在本技能目录运行下列命令，链接整体加引号。先用 python3 scripts/ex_guard.py doctor 只读检查本地接口。端口按 EX_MINI_PORT 环境变量、用户目录 ~/.config/figma-ai-redesign/port 纯数字文件、默认 3846 的顺序取值。若客户端显示不同的本地 MCP 地址，使用其中的实际端口。无法获知时请设计师提供设置页的端口号，不扫描端口。确认连接后可将数字保存到上述文件供新会话使用。脚本使用 127.0.0.1 上的 EX Mini /api/ 接口，无需填写 /mcp 路径。检查通过后仍需核对文件权限。无读写能力时明确说明，不能假装已改稿。
 2. 运行 `python3 scripts/ex_guard.py inspect "链接"`。有 rev 表示已初始化，核对进度后对 B 运行 check，直接续作。没有 rev 的输入一律只读。若 needsMigration 为 true，先打开原始 A 和旧 B，执行 `python3 scripts/ex_guard.py migrate "B链接" --original "A链接"`。只对身份、映射一致的旧副本执行一次，迁移后复查 progress 和 check。找不到原稿时请提供原始 A 链接，禁止从当前 B 反推基准。发现缺失、错误、身份不符时先处理异常。
 3. 首次从 A 开始，优先通过可用的客户端界面自动执行 Figma 文件菜单「创建副本」，核对新文件链接与 A 不同。不使用节点克隆、分支或重建代替。若无法操作菜单或没有复制权限，请设计师在有权限的账户创建独立副本并提供 B 链接。若已明确提供 A、B，直接使用该副本。已有副本时避免重复复制。
 4. 两份文件同时打开，执行 `python3 scripts/ex_guard.py init "B链接" --original "A链接"`。仅当文件身份不同且动作、状态及实例关系一致时才初始化。失败时停止修改，保留原基准。每次设计写入都重新确认目标标签，Plugin API 编辑代码开头强制检查 figma.fileKey 等于已初始化 B 的文件键且不同于 A。绝不在 A 上试写。
