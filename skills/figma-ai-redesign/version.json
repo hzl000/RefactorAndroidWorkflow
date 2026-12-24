@@ -1,0 +1,15 @@
+{
+  "version": "1.1.0",
+  "notes": "支持 EX Mini 与官方 Figma MCP，修复隐藏实例误报，加入版本检查和回滚。",
+  "files": {
+    "SKILL.md": "e0ecb32c7f2dcfccfb4b45e2eb3682b5b25d903b3ea1e50321dc6958190b324a",
+    "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
+    "scripts/figma_transport.js": "fa32a6d91ef9d2820f67dd4db4c9450204176b8d7b235806700673d40c2a5b19",
+    "scripts/ex_guard.py": "3c5a83565cdfaf6fcd1c752e4b1bfe6ef05f31a235446779b4e1e0e2e3f14e17",
+    "scripts/figma_mcp.py": "649e56a35161f94cd2b12b9827435244e2b8a49c29e0ecf2cfc23f10266427fb",
+    "scripts/mini.py": "aba1bc55d8bef297ba7b5d8e005eef340762e100e1d99770d6acfe67c49b0a81",
+    "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
+    "scripts/guard.js": "c6170700a6d4c1d3dadabc453da7fe6da5ee52a70e63f55082df8b3b4edf01a3",
+    "scripts/check_delivery.py": "9059bb45e16dc9882784b95af5af7b7b44cc17e84c809a1e47019f0528f6d567"
+  }
+}

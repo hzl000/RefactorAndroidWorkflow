@@ -14,6 +14,14 @@
 | [Skill 4 figma-design-acceptance](docs/workflow.md#skill-4--figma-design-acceptance) | 开发 | 对照原 PRD 和映射的验收报告 | 方案阶段 |
 | [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
 
+## 版本更新
+
+已安装旧版的同事请先执行下方对应角色的安装提示词一次。旧版没有检查入口，无法主动提醒。
+
+Skill 1、2、3 独立管理版本。每天首次调用时检查 GitHub main，有新版时由 Codex 展示更新内容并询问。确认后备份、安装并重新读取说明。未确认、网络不可用或发现本地修改时保留本地版。需安装 Git 并能访问仓库。
+
+随时可以告诉 Codex「立即检查 Skill 2 的更新」或「把 Skill 3 回滚到上次备份」。检查记录和备份在 `~/.local/share/RefactorAndroidWorkflow/`，按技能和安装路径隔离。
+
 ## 开发侧使用指南
 
 在 Codex 打开原 Android 项目，依次发送以下两段提示词。
@@ -36,7 +44,7 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-proje
 
 ## 设计侧使用指南
 
-安装并打开 EX Mini，开启本地 MCP。然后将下面四段提示词依次发给 Codex，替换【】中的内容。
+可使用开启本地 MCP 的 EX Mini，或连接官方 Figma 插件的 Codex。然后将下面四段提示词依次发给 Codex，替换【】中的内容。
 
 **1. 一次安装或更新 Skill 2 `figma-ai-redesign` 和 Skill 3 `figma-design-self-check`**
 
@@ -44,7 +52,7 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-proje
 请使用 $skill-installer 安装以下两个独立 Skill。如果已安装，请保留本地修改并更新现有副本。
 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-ai-redesign
 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-self-check
-请检查运行环境和 EX Mini 连接，需要我协助时告诉我。
+请检查运行环境和可用的 Figma 连接，需要我协助时告诉我。
 ```
 
 **2. 创建独立副本**
@@ -80,3 +88,12 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 - Figma B 链接，图标和图片可独立导出，可翻译文案保持可编辑。
 - 涉及动画时，按动画 ID 交付包含新 Lottie JSON 和 GIF 的资源包，代码动效附说明。
 - 明确指定自定义字体时，提供对应字体文件。
+
+## 维护者发布
+
+修改某个 Skill 后，在仓库根目录运行以下命令，替换名称、递增版本号和更新说明。将变更和生成的 version.json 一起提交到 main。
+
+```sh
+python3 -B tools/release.py figma-ai-redesign 1.1.1 '填写本次更新说明'
+python3 -B tests/version.py
+```

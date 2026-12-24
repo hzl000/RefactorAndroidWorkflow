@@ -32,7 +32,7 @@ def file(link):
     m=re.match(r'https://(?:www\.)?figma\.com/(?:design|file)/([^/?#]+)',link)
     return m[1] if m else None
 
-def snapshot(key,open_tab=True):
+def mini_snapshot(key,open_tab=True):
     if not isinstance(key,str) or not re.fullmatch('[A-Za-z0-9_-]+',key):
         raise ValueError('无效 Figma 文件标识')
     def matching():
@@ -62,3 +62,49 @@ def snapshot(key,open_tab=True):
             if result['file']!=key:raise ValueError('文件身份不匹配')
             return result
     raise ValueError(reason)
+
+from figma_mcp import FigmaMCP, channel
+import hashlib,sys
+
+def official_snapshot(key):
+    here=pathlib.Path(__file__).parent
+    source='async function inspect(){\n'+(here/'inspect.js').read_text()+'\n}\n'
+    source+=(here/'sha256.js').read_text()+'\n'+(here/'snapshot.js').read_text()
+    offset=0
+    chunks=[]
+    digest=None
+    with FigmaMCP() as mcp:
+        while True:
+            code='const offset='+str(offset)+';\n'+source
+            part=mcp.run(key,code,'只读核对 Android UI 功能绑定及组件引用')
+            if digest is None:
+                digest=part['hash']
+                size=part['length']
+            data=part['slice']
+            if (part['hash']!=digest or part['length']!=size or part['offset']!=offset
+                    or not data or offset+len(data)>size):
+                raise ValueError('分段读取期间数据变化或返回异常，请重新检查')
+            chunks.append(data)
+            offset+=len(data)
+            if offset==size:break
+    raw=''.join(chunks)
+    if hashlib.sha256(raw.encode('ascii')).hexdigest()!=digest:
+        raise ValueError('快照校验失败')
+    doc=json.loads(raw)
+    if doc['file']!=key:raise ValueError('文件身份不匹配')
+    table=doc.pop('table')
+    for name in ('actions','links'):
+        doc['signature'][name]=[json.dumps([table[i] for i in row],ensure_ascii=False,separators=(',',':'))
+                                for row in doc['signature'][name]]
+    return doc
+
+def snapshot(key,open_tab=True):
+    if not isinstance(key,str) or not re.fullmatch('[A-Za-z0-9_-]+',key):
+        raise ValueError('无效 Figma 文件标识')
+    mode=channel()
+    if mode!='official':
+        try:return mini_snapshot(key,open_tab)
+        except (RuntimeError,ValueError,KeyError) as exc:
+            if mode=='mini' or str(exc)=='文件身份不匹配':raise
+            print('EX Mini 读取失败，尝试官方 MCP',file=sys.stderr)
+    return official_snapshot(key)

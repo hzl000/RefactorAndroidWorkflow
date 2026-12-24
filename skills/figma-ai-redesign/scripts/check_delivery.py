@@ -2,7 +2,8 @@
 import base64,json,sys,zipfile,hashlib,math
 from io import BytesIO
 from pathlib import Path
-from ex_guard import file,run
+from ex_guard import FigmaGuard, file
+from ex_guard import Connection
 
 def validate_layers(doc):
     assets={}
@@ -64,11 +65,14 @@ def verify(motions,archive):
     return {'files':results,'errors':errors,'notesRequired':[m['id'] for m in motions if m['format']=='code']}
 
 if __name__=='__main__':
-    b=file(sys.argv[1])
-    doc=run(b)
-    if not doc['state'] or doc['state']['b']!=b or doc['errors'] or doc['missing']:sys.exit('请先恢复 B 的映射')
-    result=run(b,'check',a=doc['state']['a'],b=b)
-    if not result.get('ok'):sys.exit('完整映射检查未通过')
-    report=verify(doc['signature']['motions'],Path(sys.argv[2]))
+    link=sys.argv[1]
+    b=file(link)
+    with Connection() as mcp:
+        guard=FigmaGuard(mcp)
+        doc=guard.run(link,summary=True)
+        if not doc['state'] or doc['state']['b']!=b or doc['errors'] or doc['missing']:sys.exit('请先恢复 B 的映射')
+        result=guard.run(link,'check',a=doc['state']['a'],b=b)
+        if not result.get('ok'):sys.exit('完整映射检查未通过')
+    report=verify(doc['motions'],Path(sys.argv[2]))
     print(json.dumps(report,ensure_ascii=False,indent=2))
     sys.exit(int(bool(report['errors'])))

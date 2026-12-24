@@ -20,7 +20,7 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
         if not state or state['b']!=key or state['a']==key:raise ValueError('需要已初始化的 B 链接')
         sig=b['signature']
     except Exception as exc:
-        add('P0','B','无法核验副本：'+str(exc)[:240],'检查链接、EX Mini 会话、权限与 INDEX 后重试',True)
+        add('P0','B','无法核验副本：'+str(exc)[:240],'检查链接、当前 Figma 通道、权限与 INDEX 后重试',True)
         return report
     progress=state.get('progress') or {}
     locations=b['locations']

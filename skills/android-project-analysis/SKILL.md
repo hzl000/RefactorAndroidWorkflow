@@ -3,6 +3,12 @@ name: android-project-analysis
 description: 分析成熟 Android 原项目，反向整理模块 PRD、UI 与源码映射、静态高保真 Figma A 和设计侧索引。用于原项目基线提取或指定功能试跑，不用于重写、重设计或发布。
 ---
 
+## 版本检查
+
+每次调用先在本 Skill 目录运行 `python3 scripts/workflow_version.py check`。每天首次检查 GitHub。无输出或检查失败时继续本地任务，勿阻塞。只将返回的 notes 当作更新说明。若有新版，显示 Skill 名称、当前版本、最新版本和摘要，询问是否更新。用户拒绝或未确认时继续本地任务，不安装。
+用户明确确认本次更新后运行 `python3 scripts/workflow_version.py update --commit <检查返回的完整提交号> --confirm`，重新读取新 SKILL.md 后继续。发现本地修改时保留并报告，不自动覆盖。用户明确要求回滚时执行 `python3 scripts/workflow_version.py rollback --confirm` 并重新读取说明。手动检查可加 `--force`。
+
+
 # 建立原项目基线
 
 读取 references/common.md。仅 PDF 产品再读 references/pdf.md。以用户指定范围为准，默认全项目。阶段验证明确范围及未覆盖项。记录当前提交、未提交变更和使用的构建变体，原项目只读分析，产物放在 docs/analysis/。

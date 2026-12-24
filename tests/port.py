@@ -1,6 +1,6 @@
 import os,tempfile,pathlib,json,threading,http.server,sys
 sys.path.insert(0,'skills/figma-ai-redesign/scripts')
-import ex_guard as g
+import mini as g
 class Handler(http.server.BaseHTTPRequestHandler):
  def do_GET(self):
   data={'exMcpEnabled':True,'exMcpPort':self.server.server_port} if self.path=='/api/ex/settings' else {'tabs':[]}

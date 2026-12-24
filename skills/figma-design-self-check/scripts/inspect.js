@@ -1,3 +1,4 @@
+figma.skipInvisibleInstanceChildren = false;
 const pages=[]
 for(const candidate of figma.root.children){
  await candidate.loadAsync()

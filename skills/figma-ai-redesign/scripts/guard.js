@@ -1,3 +1,4 @@
+figma.skipInvisibleInstanceChildren = false;
 // Prepend const request = {...}; run as an async Figma Plugin API body.
 const page=figma.currentPage, ns='androidUI', space='redesignV1'
 const idx=page.findAll(n=>n.name==='INDEX' && n.getSharedPluginData(ns,'version'))
@@ -145,4 +146,4 @@ if(freeze||op==='save'){
  for(let i=0;i<parts;i++)write('slots'+i,Object.fromEntries(rows.slice(i*100,i*100+100)))
  write('state',next)
 }
-return {ok:true,motions:motions.length,uses:Object.keys(motionNodes).length-motions.length,count:actions.length,owners:owners.length,links:links.length,state:JSON.parse(read('state')).progress}
+return {ok:true,rev:JSON.parse(read('state')).rev,motions:motions.length,uses:Object.keys(motionNodes).length-motions.length,count:actions.length,owners:owners.length,links:links.length,state:JSON.parse(read('state')).progress}
