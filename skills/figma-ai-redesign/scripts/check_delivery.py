@@ -74,5 +74,6 @@ if __name__=='__main__':
         result=guard.run(link,'check',a=doc['state']['a'],b=b)
         if not result.get('ok'):sys.exit('完整映射检查未通过')
     report=verify(doc['motions'],Path(sys.argv[2]))
+    report['sections']={'必须修改':report['errors'], '待核实':report['notesRequired'], '优化建议':[]}
     print(json.dumps(report,ensure_ascii=False,indent=2))
     sys.exit(int(bool(report['errors'])))

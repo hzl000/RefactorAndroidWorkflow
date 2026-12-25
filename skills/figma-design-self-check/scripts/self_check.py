@@ -9,6 +9,17 @@ from delivery import verify
 def clean(text):
     return str(text).replace('|','/').replace('\n',' ').replace('<','&lt;').replace('>','&gt;')
 
+def classify(report):
+    groups = {name: [] for name in ('必须修改', '待核实', '优化建议')}
+    for number, item in enumerate(report['issues'], 1):
+        category = '待核实' if item['pending'] else '优化建议' if item['level']=='P2' else '必须修改'
+        item['category'] = category
+        item['blocking'] = item['level'] in ('P0','P1')
+        groups[category].append(number)
+    report['sections'] = groups
+    return report
+
+
 def audit(key,mode,archive=None,evidence=None,reader=snapshot):
     issues=[]
     def add(level,scope,detail,fix,pending=False,node=None):
@@ -21,7 +32,7 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
         sig=b['signature']
     except Exception as exc:
         add('P0','B','无法核验副本：'+str(exc)[:240],'检查链接、当前 Figma 通道、权限与 INDEX 后重试',True)
-        return report
+        return classify(report)
     progress=state.get('progress') or {}
     locations=b['locations']
     report.update(index=b['index'],locations=locations,rev=state['rev'],original=state['a'])
@@ -58,16 +69,26 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
     if done-owners:add('P0','进度','存在未知归属 '+str(sorted(done-owners)),'核对进度与节点')
     if delivery and report['todo']:
         add('P1','进度',f"尚有 {len(report['todo'])} 项未登记完成，见清单",'核对实际完成范围，补齐设计或更新进度',True)
-    for item in progress.get('issues',[]):
-        item=item if isinstance(item,dict) else {'detail':item}
-        if item.get('status')=='resolved':continue
-        level=item.get('level','P1')
-        if item.get('type')=='font':level='P2'
-        add(level if level in ('P0','P1','P2') else 'P1',item.get('scope','遗留问题'),str(item.get('detail',item)),'复核遗留项，字体可回退系统字体',True)
     evidence=evidence or {}
     if evidence and (evidence.get('file')!=key or evidence.get('rev')!=state['rev']):
         add('P1','证据','检查记录文件或版本不符','按当前 B 重新核对',True)
         evidence={}
+    development = evidence.get('development', [])
+    report['development'] = list(development) if isinstance(development,list) else []
+    for item in progress.get('development',[]) or []:
+        if isinstance(item,str) and item not in report['development']:
+            report['development'].append(item)
+    for item in progress.get('issues',[]):
+        item=item if isinstance(item,dict) else {'detail':item}
+        if item.get('status')=='resolved':continue
+        detail=str(item.get('detail',item))
+        if detail in report['development'] and 'level' not in item and not item.get('scope'):
+            continue
+        level='P2' if item.get('type')=='font' else item.get('level','P1')
+        pending=item.get('pending',level!='P2') is not False
+        fix=item.get('fix') or ('可选优化' if level=='P2' else '核对原始记录与节点')
+        add(level if level in ('P0','P1','P2') else 'P1',item.get('scope','遗留问题'),detail,fix,pending,item.get('node'))
+        if item.get('id'):issues[-1]['id']=item['id']
     for m in sig['motions']:
         if m['format']=='code' and delivery and not str(evidence.get('notes',{}).get(m['id'],'')).strip():
             add('P1',m['id'],'代码动效说明待核实','核对时序、关键帧及参数并注明位置',True)
@@ -95,7 +116,8 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
     for i in evidence.get('findings',[]):
         if i['level'] not in ('P0','P1','P2'):raise ValueError('未知级别')
         add(i['level'],i['scope'],i['detail'],i['fix'],i.get('pending',False),i.get('node'))
-    return report
+        if item_id:=i.get('id'):issues[-1]['id']=item_id
+    return classify(report)
 
 def save(r,folder):
     now=datetime.datetime.now().astimezone()
@@ -104,10 +126,11 @@ def save(r,folder):
     prior=sorted(folder.glob('*.json'))
     name=now.strftime('%Y%m%d-%H%M%S-%f')
     r['time']=now.isoformat()
-    issues=r['issues']
+    issues=classify(r)['issues']
     counts=Counter(i['level'] for i in issues)
     verdict='未通过' if counts['P0']+counts['P1'] else '交付自检通过' if r['mode']=='delivery' else '阶段检查通过（未做交付验收）'
     summary=f"{verdict} · P0 {counts['P0']} · P1 {counts['P1']} · P2 {counts['P2']} · 其中待核实 {sum(bool(i['pending']) for i in issues)}"
+    summary += ' · ' + ' · '.join(f'{k} {len(v)}' for k,v in r['sections'].items())
     r['summary']=summary
     def link(label,node=None):
         path='https://www.figma.com/design/'+r['file']+'/'
@@ -119,21 +142,31 @@ def save(r,folder):
            '已对照原稿 A' if r['compared'] else '有限检查，未完成原稿 A 对照','']
     if r.get('original') and re.fullmatch(r'[A-Za-z0-9_-]+',r['original']):
         lines.extend(['[B 关联的 A](https://www.figma.com/design/'+r['original']+'/)。通过 .fig 交付时，此链接指向设计侧导入稿。',''])
-    lines.extend(clean(x)+'  ' for x in r['coverage'])
-    lines+=['','## 问题与建议','','|编号|等级|状态|模块或节点|问题|建议|','|---|---|---|---|---|---|']
     def token(i):return (i['scope'],i['detail'])
-    for j,i in enumerate(issues,1):
-        scope=i['scope']
-        target=i.get('node') or r.get('locations',{}).get(scope) or r.get('index')
-        status='待核实' if i['pending'] else '已发现'
-        lines.append(f"|{j}|{i['level']}|{status}|{link(scope,target)}|{clean(i['detail'])}|{clean(i['fix'])}|")
-    if not issues:lines.append('本次范围内未发现问题。')
+    labels = [('必须修改','影响验收','整改要求'), ('待核实','先补证据，无需直接改稿','核实方法'),
+              ('优化建议','可选，不影响验收','可选做法')]
+    for group,note,action in labels:
+        lines+=['',f'## {group}（{note}）','']
+        numbers=r['sections'][group]
+        if not numbers:
+            lines.append('无')
+            continue
+        lines.extend([f'|编号|等级|阻塞验收|模块或节点|依据|{action}|','|---|---|---|---|---|---|'])
+        for j in numbers:
+            i=issues[j-1]
+            target=i.get('node') or r.get('locations',{}).get(i['scope']) or r.get('index')
+            block='是' if i['blocking'] else '否'
+            lines.append(f"|{clean(i.get('id',j))}|{i['level']}|{block}|{link(i['scope'],target)}|{clean(i['detail'])}|{clean(i['fix'])}|")
+    if r.get('development'):
+        lines+=['','## 开发待办','']+['- '+clean(x) for x in r['development']]
+    lines+=['','## 检查范围与证据','']
+    lines.extend(clean(x)+'  ' for x in r['coverage'])
     if prior:
         lines+=['','## 上次同模式问题复查','',prior[-1].stem+'  ']
         old=json.loads(prior[-1].read_text(encoding='utf8'))
         keys={token(i) for i in issues}
         for i in old['issues']:
-            status='仍存在' if token(i) in keys else '本次未检出，需核实覆盖范围后确认修复'
+            status='仍存在' if token(i) in keys else '转开发验证' if i['detail'] in r.get('development',[]) else '本次未检出，需核实覆盖范围后确认修复'
             lines.append('- '+clean(i['scope'])+' · '+clean(i['detail'])+' · '+status)
     if r['todo']:
         lines+=['','## 未登记完成的归属','']

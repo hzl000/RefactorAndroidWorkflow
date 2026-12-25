@@ -14,6 +14,12 @@
 | [Skill 4 figma-design-acceptance](docs/workflow.md#skill-4--figma-design-acceptance) | 开发 | 对照原 PRD 和映射的验收报告 | 方案阶段 |
 | [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
 
+## 如何看报告
+
+- **必须修改** 是已确认且影响验收的问题。先看整改要求和复验标准。
+- **待核实** 先补证据。未核实的 P0、P1 会阻塞验收，无需直接改稿。
+- **优化建议** 可自行选择，不影响通过。开发待办和历史记录单独列出。
+
 ## 版本更新
 
 已安装旧版的同事请先执行下方对应角色的安装提示词一次。旧版没有检查入口，无法主动提醒。

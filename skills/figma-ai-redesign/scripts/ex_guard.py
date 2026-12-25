@@ -193,6 +193,9 @@ def execute(args, guard):
             if not isinstance(progress,dict) or not {'done','style','issues','next'}<=progress.keys():raise ValueError('进度字段不完整')
             params.update(rev=args.rev,progress=progress,reopen=args.reopen)
     result=guard.run(args.link,args.op,**params)
+    if args.op=='check':
+        result['sections']={'必须修改':result.get('errors',[])+result.get('missing',[]),
+                            '待核实':[], '优化建议':[]}
     print(json.dumps(result,ensure_ascii=False))
     if not result['ok']:raise SystemExit(1)
 if __name__=='__main__':main()

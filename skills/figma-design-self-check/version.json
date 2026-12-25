@@ -1,13 +1,13 @@
 {
-  "version": "1.2.0",
-  "notes": "自检报告列出 B 关联的设计侧 A，区分导入稿与开发侧原稿。",
+  "version": "1.3.0",
+  "notes": "自检摘要和 MD 分区显示必改、待核实和可选建议，标明是否阻塞验收。",
   "files": {
-    "SKILL.md": "7176410e4d8e28513a2cf7b271941821f64b7dd133e765fecc53d91b7fa8304d",
+    "SKILL.md": "bbdce9a0bc1b62357c8675bd2747e75c390949424408675e5b34a58a4663ceb3",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/delivery.py": "3ef26722a2bc606c6433e1616e2d63c6f8e0e8a3cdf2c752217b39540dc7e385",
     "scripts/client.py": "7731773d9da7a758f340d6d7e6c3cfd6e531dc3921cfd0b1a05313e029957a45",
     "scripts/figma_mcp.py": "649e56a35161f94cd2b12b9827435244e2b8a49c29e0ecf2cfc23f10266427fb",
-    "scripts/self_check.py": "901c030c1f4d3de1a0a9308cfdfd59b744ddcc98923ad13156a3232adefddf8d",
+    "scripts/self_check.py": "119e89790ccef9f77be387944c0c191d0177970bac5d83efc0ddc59e0538d684",
     "scripts/snapshot.js": "633ec705b7654b6ed615b27437a3d0ad2de1573f40e466dcaecb5be909274d79",
     "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
     "scripts/inspect.js": "2e6fb2fc25d2be4e5539bc0c03348d96e20a61f1a5871a6bdc6697a601ef4c6d"
