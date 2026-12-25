@@ -15,6 +15,10 @@ description: Skill 2 figma-ai-redesign。设计师使用 Codex 将带 androidUI 
 
 ## 识别与复制
 
+首次收到 A.fig 时，在设计师有权限的 Figma 草稿区用「导入」创建独立文件。优先使用已导入的准确链接，避免重复导入。若无法自动操作，请设计师导入并提供链接。等待导入成功并核对新文件身份，不能只凭同名标签判断。保留本地文件名与版本。收到可复制的在线 A 链接时直接使用。已有 B 续作按已存关联继续，禁止重建或改绑。
+
+导入稿即设计侧 A，始终只读，不要求开发侧原稿权限。先 inspect，必须能读取唯一 INDEX，确认未初始化、无错误、无缺失。对照交付计数（如有），差异先核实。若预期 A 却读到 B 进度或错误，停止初始化。复制该 A 为另一个独立文件 B 后，init 的 --original 使用设计侧 A 链接。禁止直接在导入稿上初始化。初始化后回读并检查 B，报告交付文件名、设计侧 A、B 链接和映射计数，保留设计侧 A 供 Skill 3 对照。
+
 默认 `FIGMA_CHANNEL=auto`，优先 EX Mini，读取不可用时尝试官方 Figma MCP。可设置 `FIGMA_CHANNEL=mini` 或 `FIGMA_CHANNEL=official` 固定通道。官方通道需要可执行的 codex 命令及已连接的 Figma 插件，多账户时可用 FIGMA_ACCOUNT 指定账户显示名。核对目标文件与进度版本 rev。版本不一致时先确认同步状态，勿用旧版本覆盖新进度。两条通道都扫描隐藏实例，绑定完整性与入口可见性分开检查。 每次命令首次读取成功后固定通道。写入失败或超时禁止换通道自动重放，先 inspect 核实实际结果。
 
 1. Python 3.9+，在技能目录运行 `python3 scripts/ex_guard.py doctor`。用 EX Mini 时在当前窗口打开目标文件，端口按 EX_MINI_PORT、~/.config/figma-ai-redesign/port、3846 依次确定。官方通道直接使用链接。多个 INDEX 页时提供具体页面链接。doctor 不能证明写入权限。

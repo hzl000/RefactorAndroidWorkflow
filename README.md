@@ -40,7 +40,7 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-proje
 生成包含页面、弹窗、状态及动画引用的 Figma A。完成后给我原稿链接、检查结果和待确认项。
 ```
 
-人工确认后，把 **可复制的 Figma A 链接和本页链接**发给设计师。源码、PRD 和内部映射表留在开发侧。
+人工确认后，在 Figma 文件菜单选择「保存本地副本」。把 **A.fig 和本页链接** 发给设计师，附上 Skill 1 的映射计数。开发侧保留原稿、版本和源码映射，无需开放原稿编辑权限。也可沿用允许复制的在线 A 链接。
 
 ## 设计侧使用指南
 
@@ -55,12 +55,14 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 请检查运行环境和可用的 Figma 连接，需要我协助时告诉我。
 ```
 
-**2. 创建独立副本**
+**2. 导入并创建独立副本**
+
+在自己的 Figma 草稿区导入 A.fig，打开导入稿并复制链接。保留这份设计侧 A，供自检对照。已收到可复制的在线 A 链接时跳过导入。
 
 ```text
-使用 $figma-ai-redesign，原稿链接为【Figma A 链接】。
+使用 $figma-ai-redesign，设计侧 A 链接为【导入稿链接或可复制的在线 A 链接】。
 保留原稿，创建独立副本 Figma B，核对功能、状态、共享组件和动画映射。
-把 B 链接和检查结果发给我，等我提供设计要求后再开始改版。
+把设计侧 A、B 链接和检查结果发给我，等我提供设计要求后再开始改版。
 ```
 
 **3. 开始或继续设计**

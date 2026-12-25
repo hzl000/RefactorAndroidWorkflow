@@ -117,6 +117,8 @@ def save(r,folder):
     lines=['# Skill 3 figma-design-self-check · '+mode,'',summary,'',
            r['time']+' · '+link('打开 B')+' · 进度版本 '+str(r.get('rev','未知')),'',
            '已对照原稿 A' if r['compared'] else '有限检查，未完成原稿 A 对照','']
+    if r.get('original') and re.fullmatch(r'[A-Za-z0-9_-]+',r['original']):
+        lines.extend(['[B 关联的 A](https://www.figma.com/design/'+r['original']+'/)。通过 .fig 交付时，此链接指向设计侧导入稿。',''])
     lines.extend(clean(x)+'  ' for x in r['coverage'])
     lines+=['','## 问题与建议','','|编号|等级|状态|模块或节点|问题|建议|','|---|---|---|---|---|---|']
     def token(i):return (i['scope'],i['detail'])

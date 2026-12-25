@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert extra.read_text()=='mine'
     extra.unlink()
     call('update',True,commit)
-    assert read(p)['version']=='1.1.0'
+    assert read(p)['version']==read(remote/'skills'/root.name/'version.json')['version']
     call('rollback',True)
     assert read(p)['version']=='1.0.0'
     try:call(repo=base/'offline')

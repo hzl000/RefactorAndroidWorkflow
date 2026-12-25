@@ -1,13 +1,13 @@
 {
-  "version": "1.1.0",
-  "notes": "支持双通道，修复隐藏实例误报，调整多语言验收分工，加入版本检查和回滚。",
+  "version": "1.2.0",
+  "notes": "自检报告列出 B 关联的设计侧 A，区分导入稿与开发侧原稿。",
   "files": {
-    "SKILL.md": "59945502285eea096eeb2087bb8a5b9bcd26bb3d9151afbdbb1c828577c0fc10",
+    "SKILL.md": "7176410e4d8e28513a2cf7b271941821f64b7dd133e765fecc53d91b7fa8304d",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/delivery.py": "3ef26722a2bc606c6433e1616e2d63c6f8e0e8a3cdf2c752217b39540dc7e385",
     "scripts/client.py": "7731773d9da7a758f340d6d7e6c3cfd6e531dc3921cfd0b1a05313e029957a45",
     "scripts/figma_mcp.py": "649e56a35161f94cd2b12b9827435244e2b8a49c29e0ecf2cfc23f10266427fb",
-    "scripts/self_check.py": "14087f0d8ce6bf4f358514429c34da6adbf82b2acfde4c398376d89804e25b09",
+    "scripts/self_check.py": "901c030c1f4d3de1a0a9308cfdfd59b744ddcc98923ad13156a3232adefddf8d",
     "scripts/snapshot.js": "633ec705b7654b6ed615b27437a3d0ad2de1573f40e466dcaecb5be909274d79",
     "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
     "scripts/inspect.js": "2e6fb2fc25d2be4e5539bc0c03348d96e20a61f1a5871a6bdc6697a601ef4c6d"

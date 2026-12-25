@@ -67,6 +67,7 @@ if (request.op === 'inspect') {
   // The complete signature stays in Figma. Init and migration recheck it before writing.
   result.signatureHash = signatureHash(signature)
   result.counts = Object.fromEntries(Object.entries(signature).map(([key, rows]) => [key, rows.length]))
+  result.counts.functionIds = new Set(signature.actions.map(row => JSON.parse(row)[2])).size
   result.motions = signature.motions
   delete result.signature
 }

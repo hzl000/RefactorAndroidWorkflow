@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "notes": "加入每日版本检查、确认更新和回滚。",
+  "version": "1.1.0",
+  "notes": "默认以 A.fig 交付，保留原稿和交付计数。",
   "files": {
-    "SKILL.md": "6beb0199c99834e1e58193eca1ee788102f0f8eb12fcdd0d3dc18b4d913fd69a",
+    "SKILL.md": "4a767101468b8190b196f0b86df197023ed72d08ebce16eb01a406b0b28fc020",
     "references/common.md": "0bd700b3c4697949a915a2b4fe7d99967e464f63688e6eabecc11e742ca29dd0",
     "references/motion.md": "0e961b8f665eb7fd25e5d6b66407c6057a74911ccf4e11fff7cd94edd218b1bb",
     "references/pdf.md": "25a2f0ddfa3da0c75a52cbc3358f9a36728fb2ff259d6fb4b2427e7bae9e7a58",
