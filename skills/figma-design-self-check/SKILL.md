@@ -51,3 +51,9 @@ description: Skill 3 figma-design-self-check。设计师对带 androidUI 基准�
 - 开发待办、已关闭及历史备注各自单列。已明确转交开发的长译文、RTL 和真机播放验证不计为设计修改。已确认的设计缺陷不能用开发待办掩盖。缺少具体依据的旧备注不自动转成必改。
 
 只读输出。复核旧进度时，将确认仅涉及运行验证的旧备注按完整原文填入本轮 evidence.development 数组。其余缺证据事项继续待核实，不自动修复。
+
+## 设计交付与返修
+
+Skill 3 figma-design-self-check 交付自检通过后，从同一修订版的 B 保存本地副本 B.fig。交付该文件、自检 MD、源 B 标识和 rev、配套动画 ZIP 和指定的自定义字体（如有）。记录文件名和可取得的 SHA-256。B 链接可选。导出前若改动，重新自检。保留设计侧 A、B 和自检历史。返修按用户确认编号，在原 B 用 owner、variant、action、slot 定位，核实状态和入口后再改。不得依赖开发侧副本权限。
+
+每个问题记录稳定的 scope、rule 和适用的 action、variant、slot。同一问题复用编号，新增编号避开历史编号。保留各轮 JSON 在相同报告根目录。

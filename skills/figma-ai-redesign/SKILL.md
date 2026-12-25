@@ -55,7 +55,7 @@ inspect 输出 motions。先查看 ANIMATIONS 分区，按动画 ID 汇总使用
 
 - Lottie 交付新的自包含 JSON，RemoteViews 原 GIF 交付新多帧 GIF。代码动效在 B 按 ID 说明时序、关键帧及参数。压缩包根目录下为 animations/，每个文件按 ID 加 .json 或 .gif 命名。
 - 进度 JSON 的 animations 按 ID 记录待设计、待交付、已交付或待复核，以及文件名、摘要和代码动效说明。缺件不阻塞其他模块，不可标为已完成。save 时合并已有进度。
-- 对 B 运行 `python3 scripts/check_delivery.py "B链接" "动画包.zip"`。GIF 和带内嵌图片的 Lottie 检查需当前 Python 环境安装 Pillow。先执行完整映射检查，再验证图层、预合成引用和内嵌图片。核对结构、文件名、重复、漏项、格式及多帧，按 notesRequired 逐项核对说明。检查不能证明资源已经重新设计或在 Android 正常播放。交付 B 链接和动画包，交由 Skill 3 figma-design-self-check 和 Skill 4 figma-design-acceptance 后续复核。
+- 对 B 运行 `python3 scripts/check_delivery.py "B链接" "动画包.zip"`。GIF 和带内嵌图片的 Lottie 检查需当前 Python 环境安装 Pillow。先执行完整映射检查，再验证图层、预合成引用和内嵌图片。核对结构、文件名、重复、漏项、格式及多帧，按 notesRequired 逐项核对说明。检查不能证明资源已经重新设计或在 Android 正常播放。按动画 ID 在 progress.animations 登记 file（含 animations/ 的相对路径）和 sha256（未压缩文件内容）。缺少摘要列待核实，路径或内容不符列必须修改。禁止用待验包自动覆盖登记值。
 
 ## 报告分区
 
@@ -67,3 +67,9 @@ inspect 输出 motions。先查看 ANIMATIONS 分区，按动画 ID 汇总使用
 - 开发待办、已关闭及历史备注各自单列。已明确转交开发的长译文、RTL 和真机播放验证不计为设计修改。已确认的设计缺陷不能用开发待办掩盖。缺少具体依据的旧备注不自动转成必改。
 
 进度 issues 保留原编号和依据，新条目包含 id、scope、detail、level、pending、fix。P0/P1 已确认写 pending=false，待核实写 true。可选建议写 P2。已转交开发的运行验证写到 progress.development，不混入 issues。历史未解决项不得擅自删除。收到自检或验收报告时，仅按用户确认的编号修改，不自动实施优化建议。
+
+## 设计交付与返修
+
+Skill 3 figma-design-self-check 交付自检通过后，从同一修订版的 B 保存本地副本 B.fig。交付该文件、自检 MD、源 B 标识和 rev、配套动画 ZIP 和指定的自定义字体（如有）。记录文件名和可取得的 SHA-256。B 链接可选。导出前若改动，重新自检。保留设计侧 A、B 和自检历史。返修按用户确认编号，在原 B 用 owner、variant、action、slot 定位，核实状态和入口后再改。不得依赖开发侧副本权限。
+
+每个问题记录稳定的 scope、rule 和适用的 action、variant、slot。同一问题复用编号，新增编号避开历史编号。保留各轮 JSON 在相同报告根目录。

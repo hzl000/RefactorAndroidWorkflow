@@ -1,20 +1,20 @@
 {
-  "version": "1.2.0",
-  "notes": "记录 Android 项目 Git 分支、提交、标签、构建变体和未提交改动，跨阶段核对源码版本。",
+  "version": "1.3.0",
+  "notes": "核对源码行段和 SHA-256，回读隐藏实例绑定",
   "files": {
     "SKILL.md": "d8c10fa29718ae676bd15332861ed7171768cc3e5ac230760c0b606548102047",
     "references/common.md": "0bd700b3c4697949a915a2b4fe7d99967e464f63688e6eabecc11e742ca29dd0",
     "references/motion.md": "0e961b8f665eb7fd25e5d6b66407c6057a74911ccf4e11fff7cd94edd218b1bb",
     "references/pdf.md": "25a2f0ddfa3da0c75a52cbc3358f9a36728fb2ff259d6fb4b2427e7bae9e7a58",
     "references/design.md": "e7f0683aafecdffa570af3c0a463ffd98ad8e0d0eda21132b442ae3a2ec00a58",
-    "references/actions.md": "c328cd53b8eb88b5e30a36da37684f44be2b39c764d5d06dfce2c43e3092e8ea",
+    "references/actions.md": "b7b698f47a033298dbe49b31eecc8b89aa51b42cc14a37480bb39e7a78085268",
     "agents/openai.yaml": "491088401461a80947841a74b39cde11547deb003640f2c080b73067295bfc4a",
     "scripts/source_version.py": "100f81d59f9d784d5c890848d4292563639f232477d195e96d2403ebbd0f0dae",
     "scripts/check.py": "75a1b3319d88aabe2ea414e99765427621f0a06459029de8a743309fe8de95ac",
-    "scripts/action_audit.js": "0dfc67013629fd3f72b70bd41511171491b433a9fcccdfe4fa3d6b21e3402e29",
+    "scripts/action_audit.js": "d4bc1e430ee3cf5d81ae1f378dea4badd8e5ee97afb43e678b753f0046c270db",
     "scripts/scan_motion.py": "81bf93a0ad1427c4a6314f6ce15ada54f044df9d8b3bf99b0a5a8d45b5cb6d19",
     "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
-    "scripts/check_actions.py": "03f8809ca0e37cd5cbf59dbca3c27554e6f76ea257640c4ef61685f36700f29e",
+    "scripts/check_actions.py": "fba7078bc01abbeda3fa8231d488b40340b766622b32e355f6bc3118cb445b28",
     "scripts/inventory.py": "c08b3992c911483527648b85341db462d91efb568dc3e3919006e1cab716eb27"
   }
 }

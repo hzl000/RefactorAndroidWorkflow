@@ -1,8 +1,8 @@
 {
-  "version": "1.3.0",
-  "notes": "分开列出必须修改、待核实和可选建议，开发待办独立记录。",
+  "version": "1.4.0",
+  "notes": "核对动画包与 B 稿登记摘要，明确 B.fig 交付和返修定位",
   "files": {
-    "SKILL.md": "4821ffaeb6c9768a8244a13aa8656e933b4ded0afb1b4eeae5b879ecc05e5b63",
+    "SKILL.md": "701ca5485a1047ef80365ced3975614110ffb8ef192329731f5f4288f0d80e53",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/figma_transport.js": "cd60624c16174a72bf37e8f424994971e4abd228aeaaa479f1191794cb9399b1",
     "scripts/ex_guard.py": "45d6d7ed01e9dcd3a132513999f538341e4e7ce0c4d9416d4e610e47316df7a2",
@@ -10,6 +10,6 @@
     "scripts/mini.py": "aba1bc55d8bef297ba7b5d8e005eef340762e100e1d99770d6acfe67c49b0a81",
     "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
     "scripts/guard.js": "c6170700a6d4c1d3dadabc453da7fe6da5ee52a70e63f55082df8b3b4edf01a3",
-    "scripts/check_delivery.py": "6b2fd3855fcf680d9635eb5811ade1270670ef300092b6bfc488c23f924e735e"
+    "scripts/check_delivery.py": "0ad287c99b586d2cb5364a1030a1d2310232bdcaf8e53b4434a39567990e8480"
   }
 }

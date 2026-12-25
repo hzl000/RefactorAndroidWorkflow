@@ -42,6 +42,7 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
     for raw in b['missing']:
         owner,variant,action,slot=json.loads(raw)
         add('P0',owner,f'缺少 {action} {variant} {slot}','恢复该状态下的功能入口及绑定')
+        issues[-1].update(rule='missing-binding',action=action,variant=variant,slot=slot)
     try:
         a=reader(state['a'])
     except Exception as exc:
@@ -88,15 +89,18 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
         pending=item.get('pending',level!='P2') is not False
         fix=item.get('fix') or ('可选优化' if level=='P2' else '核对原始记录与节点')
         add(level if level in ('P0','P1','P2') else 'P1',item.get('scope','遗留问题'),detail,fix,pending,item.get('node'))
-        if item.get('id'):issues[-1]['id']=item['id']
+        issues[-1].update({k:item[k] for k in ('id','rule','action','variant','slot') if k in item})
     for m in sig['motions']:
         if m['format']=='code' and delivery and not str(evidence.get('notes',{}).get(m['id'],'')).strip():
             add('P1',m['id'],'代码动效说明待核实','核对时序、关键帧及参数并注明位置',True)
     needs=any(m['format']!='code' for m in sig['motions'])
     if archive:
         try:
-            result=verify(sig['motions'],archive)
+            result=verify(sig['motions'],archive,progress.get('animations') or {})
             report['coverage'].append(f"动画文件格式通过 {len(result['files'])} 件")
+            report['coverage'].append(f"交付摘要匹配 {len(result['files'])-len(result['pending'])-sum(Path(n).stem in result['files'] for n,_ in result['errors'])} 件")
+            for path,msg in result['pending']:
+                add('P1',Path(path).stem,msg,'核对原始交付清单后补登记摘要',True)
             for path,msg in result['errors']:
                 add('P1',Path(path).stem,path+' '+msg,'按动画 ID 补交正确文件')
         except Exception as exc:add('P1','动画包',str(exc),'核对 ZIP 和读取环境',True)
@@ -113,11 +117,51 @@ def audit(key,mode,archive=None,evidence=None,reader=snapshot):
             report['coverage'].append(f'{name} · {status} · {detail}')
         else:
             add(grade,name,detail or '缺少可核实的检查记录','系统字体回退，记录待补文件' if grade=='P2' else '按本次范围补验并记录节点和依据',status!='未通过')
+            issues[-1]['rule']='check:'+name
     for i in evidence.get('findings',[]):
         if i['level'] not in ('P0','P1','P2'):raise ValueError('未知级别')
         add(i['level'],i['scope'],i['detail'],i['fix'],i.get('pending',False),i.get('node'))
-        if item_id:=i.get('id'):issues[-1]['id']=item_id
+        issues[-1].update({k:i[k] for k in ('id','rule','action','variant','slot') if k in i})
     return classify(report)
+
+def issue_key(item):
+    # Prefer a stable rule supplied by the inspector over free-form evidence.
+    return json.dumps([item.get(k) or '' for k in ('scope','action','variant','slot')]+
+                      [item.get('rule') or item['detail'],'' if item.get('action') else item.get('node') or ''],ensure_ascii=False)
+
+
+def assign_ids(report, history):
+    registry={}
+    reserved={}
+    for path in sorted(history):
+        doc=json.loads(path.read_text(encoding='utf8'))
+        if doc.get('file')!=report['file']:continue
+        for issue in doc.get('issues',[]):
+            key=issue_key(issue)
+            if issue.get('id'):
+                label=str(issue['id'])
+                if reserved.setdefault(label,key)==key:
+                    registry.setdefault(key,label)
+    seen=set()
+    for issue in report['issues']:
+        key=issue_key(issue)
+        if key in seen:
+            raise ValueError('重复问题，请合并或提供不同的 rule、action 或 slot')
+        seen.add(key)
+        if key in registry:continue
+        if issue.get('id'):
+            label=str(issue['id'])
+            if label in reserved:raise ValueError('问题编号冲突 '+label)
+            reserved[label]=key
+            registry[key]=label
+    n=1
+    for key in sorted(seen-set(registry)):
+        while f'S{n:03d}' in reserved:n+=1
+        registry[key]=f'S{n:03d}'
+        n+=1
+    for issue in report['issues']:
+        issue['id']=registry[issue_key(issue)]
+
 
 def save(r,folder):
     now=datetime.datetime.now().astimezone()
@@ -126,6 +170,7 @@ def save(r,folder):
     prior=sorted(folder.glob('*.json'))
     name=now.strftime('%Y%m%d-%H%M%S-%f')
     r['time']=now.isoformat()
+    assign_ids(r,folder.parent.glob('*/*.json'))
     issues=classify(r)['issues']
     counts=Counter(i['level'] for i in issues)
     verdict='未通过' if counts['P0']+counts['P1'] else '交付自检通过' if r['mode']=='delivery' else '阶段检查通过（未做交付验收）'
@@ -142,7 +187,7 @@ def save(r,folder):
            '已对照原稿 A' if r['compared'] else '有限检查，未完成原稿 A 对照','']
     if r.get('original') and re.fullmatch(r'[A-Za-z0-9_-]+',r['original']):
         lines.extend(['[B 关联的 A](https://www.figma.com/design/'+r['original']+'/)。通过 .fig 交付时，此链接指向设计侧导入稿。',''])
-    def token(i):return (i['scope'],i['detail'])
+    token=issue_key
     labels = [('必须修改','影响验收','整改要求'), ('待核实','先补证据，无需直接改稿','核实方法'),
               ('优化建议','可选，不影响验收','可选做法')]
     for group,note,action in labels:
@@ -167,7 +212,7 @@ def save(r,folder):
         keys={token(i) for i in issues}
         for i in old['issues']:
             status='仍存在' if token(i) in keys else '转开发验证' if i['detail'] in r.get('development',[]) else '本次未检出，需核实覆盖范围后确认修复'
-            lines.append('- '+clean(i['scope'])+' · '+clean(i['detail'])+' · '+status)
+            lines.append('- '+clean(i.get('id','历史'))+' · '+clean(i['scope'])+' · '+clean(i['detail'])+' · '+status)
     if r['todo']:
         lines+=['','## 未登记完成的归属','']
         lines.extend('- '+link(s,r['locations'][s]) for s in r['todo'])

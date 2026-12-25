@@ -1,4 +1,5 @@
 // Run as the body of an async Figma Plugin API call on the design page.
+figma.skipInvisibleInstanceChildren = false;
 const ns = "androidUI"
 const page = figma.currentPage
 const indexes = page.findAll(node => node.name === "INDEX" && node.getSharedPluginData(ns, "version"))

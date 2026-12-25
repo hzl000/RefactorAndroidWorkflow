@@ -1,5 +1,5 @@
 """Check animations/ in a designer ZIP against B's protected inventory."""
-import base64,json,sys,zipfile,math
+import base64,json,sys,zipfile,hashlib,math
 from io import BytesIO
 from pathlib import Path
 
@@ -38,7 +38,7 @@ def validate_layers(doc):
     for name,asset in assets.items():
         if 'layers' in asset and name not in seen:visit(asset['layers'],{name})
 
-def verify(motions,archive):
+def verify(motions,archive,registered=None):
     errors=[]
     expected={'animations/'+m['id']+'.'+m['format']:m for m in motions if m['format']!='code'}
     results={}
@@ -59,7 +59,17 @@ def verify(motions,archive):
                     with Image.open(BytesIO(data)) as im:
                         if im.format!='GIF' or im.n_frames<2:raise ValueError('需要多帧 GIF')
                         for i in range(im.n_frames):im.seek(i);im.load()
-                results[expected[name]['id']]='格式通过'
+                results[expected[name]['id']]=hashlib.sha256(data).hexdigest()
             except Exception as exc:errors.append([name,str(exc)])
-    return {'files':results,'errors':errors,'notesRequired':[m['id'] for m in motions if m['format']=='code']}
+    pending=[]
+    if registered is not None:
+        for key,digest in results.items():
+            meta=registered.get(key,{})
+            old=meta.get('sha256') if isinstance(meta,dict) else None
+            name=next(n for n,m in expected.items() if m['id']==key)
+            if not isinstance(old,str) or len(old)!=64 or not all(c in '0123456789abcdefABCDEF' for c in old):
+                pending.append([name,'缺少有效的交付摘要'])
+            elif old.lower()!=digest or meta.get('file')!=name:
+                errors.append([name,'文件路径或 SHA-256 与 B 当前登记不一致'])
+    return {'files':results,'errors':errors,'pending':pending,'notesRequired':[m['id'] for m in motions if m['format']=='code']}
 

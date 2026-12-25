@@ -95,7 +95,8 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 
 **交付给开发侧**
 
-- Figma B 链接，图标和图片可独立导出，可翻译文案保持可编辑。
+- 交付自检通过后，保存同一版 B.fig 并附自检 MD、源 B 标识和修订号。B 链接可选。改动后重新自检并导出。保留设计侧 A、B 和检查历史供返修。
+- 图标和图片可独立导出，可翻译文案保持可编辑。
 - 涉及动画时，按动画 ID 交付包含新 Lottie JSON 和 GIF 的资源包，代码动效附说明。
 - 明确指定自定义字体时，提供对应字体文件。
 
@@ -104,6 +105,6 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 修改某个 Skill 后，在仓库根目录运行以下命令，替换名称、递增版本号和更新说明。将变更和生成的 version.json 一起提交到 main。
 
 ```sh
-python3 -B tools/release.py figma-ai-redesign 1.1.1 '填写本次更新说明'
+python3 -B tools/release.py figma-ai-redesign 1.4.1 '填写本次更新说明'
 python3 -B tests/version.py
 ```

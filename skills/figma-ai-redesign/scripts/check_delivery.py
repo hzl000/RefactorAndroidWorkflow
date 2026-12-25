@@ -39,7 +39,7 @@ def validate_layers(doc):
     for name,asset in assets.items():
         if 'layers' in asset and name not in seen:visit(asset['layers'],{name})
 
-def verify(motions,archive):
+def verify(motions,archive,registered=None):
     errors=[]
     expected={'animations/'+m['id']+'.'+m['format']:m for m in motions if m['format']!='code'}
     results={}
@@ -62,18 +62,29 @@ def verify(motions,archive):
                         for i in range(im.n_frames):im.seek(i);im.load()
                 results[expected[name]['id']]=hashlib.sha256(data).hexdigest()
             except Exception as exc:errors.append([name,str(exc)])
-    return {'files':results,'errors':errors,'notesRequired':[m['id'] for m in motions if m['format']=='code']}
+    pending=[]
+    if registered is not None:
+        for key,digest in results.items():
+            meta=registered.get(key,{})
+            old=meta.get('sha256') if isinstance(meta,dict) else None
+            name=next(n for n,m in expected.items() if m['id']==key)
+            if not isinstance(old,str) or len(old)!=64 or not all(c in '0123456789abcdefABCDEF' for c in old):
+                pending.append([name,'缺少有效的交付摘要'])
+            elif old.lower()!=digest or meta.get('file')!=name:
+                errors.append([name,'文件路径或 SHA-256 与 B 当前登记不一致'])
+    return {'files':results,'errors':errors,'pending':pending,'notesRequired':[m['id'] for m in motions if m['format']=='code']}
 
 if __name__=='__main__':
     link=sys.argv[1]
     b=file(link)
     with Connection() as mcp:
         guard=FigmaGuard(mcp)
-        doc=guard.run(link,summary=True)
+        doc=guard.run(link)
         if not doc['state'] or doc['state']['b']!=b or doc['errors'] or doc['missing']:sys.exit('请先恢复 B 的映射')
         result=guard.run(link,'check',a=doc['state']['a'],b=b)
         if not result.get('ok'):sys.exit('完整映射检查未通过')
-    report=verify(doc['motions'],Path(sys.argv[2]))
-    report['sections']={'必须修改':report['errors'], '待核实':report['notesRequired'], '优化建议':[]}
+    if result.get('rev')!=doc['state']['rev']:sys.exit('检查期间版本变化，请重新读取')
+    report=verify(doc['motions'],Path(sys.argv[2]),doc['state']['progress'].get('animations') or {})
+    report['sections']={'必须修改':report['errors'], '待核实':report['pending']+report['notesRequired'], '优化建议':[]}
     print(json.dumps(report,ensure_ascii=False,indent=2))
-    sys.exit(int(bool(report['errors'])))
+    sys.exit(1 if report['errors'] else 2 if report['pending'] else 0)
