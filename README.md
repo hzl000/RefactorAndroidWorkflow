@@ -11,7 +11,7 @@
 | [Skill 1 android-project-analysis](skills/android-project-analysis) | 开发 | 原始 PRD、源码映射、Figma A | 已实现 |
 | [Skill 2 figma-ai-redesign](skills/figma-ai-redesign) | 设计 | Figma B、增量检查和续作进度 | 已实现 |
 | [Skill 3 figma-design-self-check](skills/figma-design-self-check) | 设计 | 阶段自检、交付前全量自检和 MD 报告 | 已实现 |
-| [Skill 4 figma-design-acceptance](docs/workflow.md#skill-4--figma-design-acceptance) | 开发 | 对照原 PRD 和映射的验收报告 | 方案阶段 |
+| [Skill 4 figma-design-acceptance](skills/figma-design-acceptance) | 开发 | 设计验收、源码更新决策和开发交接 | 已实现 |
 | [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
 
 ## 生成的文件从哪里看
@@ -38,13 +38,13 @@
 
 已安装旧版的同事请先执行下方对应角色的安装提示词一次。旧版没有检查入口，无法主动提醒。
 
-Skill 1、2、3 独立管理版本。每天首次调用时检查 GitHub main，有新版时由 Codex 展示更新内容并询问。确认后备份、安装并重新读取说明。未确认、网络不可用或发现本地修改时保留本地版。需安装 Git 并能访问仓库。
+Skill 1–4 独立管理版本。每天首次调用时检查 GitHub main，有新版时由 Codex 展示更新内容并询问。确认后备份、安装并重新读取说明。未确认、网络不可用或发现本地修改时保留本地版。需安装 Git 并能访问仓库。
 
 随时可以告诉 Codex「立即检查 Skill 2 的更新」或「把 Skill 3 回滚到上次备份」。检查记录和备份在 `~/.local/share/RefactorAndroidWorkflow/`，按技能和安装路径隔离。
 
 ## 开发侧使用指南
 
-在 Codex 打开原 Android 项目，依次发送以下两段提示词。
+在 Codex 打开原 Android 项目，先完成原稿交付，收到设计稿后再执行第 3、4 步。
 
 **1. 安装或更新 Skill 1 `android-project-analysis`**
 
@@ -63,6 +63,25 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-proje
 Skill 1 在分析开始、续作和交付时记录 Android 仓库的 Git 版本、构建变体及未提交改动。开发侧版本记录保存在 `docs/analysis/source-versions/`，由 `PROGRESS.md` 关联到 Figma A。
 
 人工确认后，在 Figma 文件菜单选择「保存本地副本」。把 **A.fig 和本页链接** 发给设计师，附上 Skill 1 的映射计数。开发侧保留原稿、版本和源码映射，无需开放原稿编辑权限。也可沿用允许复制的在线 A 链接。
+
+**3. 收到设计稿后安装或更新 Skill 4 `figma-design-acceptance`**
+
+```text
+请使用 $skill-installer 安装以下 Skill。若已有本地修改，保留修改并告知我。
+https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-acceptance
+```
+
+保留 Skill 1 及其原始项目记录。准备 Git、Python 3.10 及以上版本，检查 GIF 或嵌入图片时需要 Pillow。优先使用 EX Mini，官方 Figma MCP 可作备用。验收 .fig 时先导入为独立文件。
+
+**4. 在原 Android 项目验收 Figma B**
+
+```text
+使用 $figma-design-acceptance 验收【导入后的 B 链接】，以开发侧留存的原始 A 为基准。
+附上【动画包和自检报告，如有】。分别列出必须修改、待核实、优化建议和开发待办。
+对比源码版本，按模块列出需要我决定的更新。先给我验收摘要和报告链接，不修改设计稿或合并代码。
+```
+
+在线交付时直接提供源 B 链接并注明无需导入。先看 `docs/analysis/README.md`，按编号确认返修范围和版本选择。设计师只接收你确认的返修清单。
 
 ## 设计侧使用指南
 

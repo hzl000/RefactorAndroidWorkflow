@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "notes": "首次发布开发侧验收，支持双通道、逐模块版本决策、需求同步和交接核验",
+  "files": {
+    "SKILL.md": "792bc34b30c4f3712570540a0e9f5a595ebda2222f89cc00fc4173f829181894",
+    "tests/test_sync.py": "d1bb84175332dc720b4a8e7bc5e2ab45a57f6db3c0e765cdfa5bf6ccfc0d564d",
+    "tests/test_handoff.py": "11cb82ad7aca8a4fd17d280dca1251fe9095075901fe7df5d35003f4c8460f56",
+    "tests/test_impact.py": "62c11ce5432ca5bfca4bca02509a9789dfc077261516e26dee094b4907cf4f19",
+    "tests/test_baseline.py": "e4f238c9c86d460588a68d5f3b81d6185380f13cc3d485521df70f8b9c118242",
+    "tests/test_channels.py": "6db3adf26738570a34659380b09b3294f85c09e64c0140faa198b31749a708a5",
+    "tests/test_decisions.py": "f04b0eb2a8aa154febc95abd92b866582f9ae9dace9c2f76b3332e842edb9ab8",
+    "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
+    "scripts/source_impact.py": "c4aeceb30ea75b81e70cde37ba872d1c61e33736d4e4600126849cdd5027c8a4",
+    "scripts/delivery.py": "a27a5401991d25bcdb84d5dc4785b691a6913f5310735fe84c9644151aee086f",
+    "scripts/source_version.py": "6a069d7aba491a16fa725edcd4110b89d8fc68533a3c108d9d0e06c7d954b825",
+    "scripts/baseline_ledger.py": "4577aa08e1cda9080147cf0dbb820d7f0f24f8a4c9001e50d75f967325b787fb",
+    "scripts/handoff.py": "bf450fc46b7a6f8ef31d2d04bd326242d747f44b1efbc2aba7584fe8f53ddb0a",
+    "scripts/client.py": "8d6b3e172531be4439a8c92ed9a004e31095110e80b2c1fcae94ebbcd884b387",
+    "scripts/design.py": "bd2d8371a6c295bcd30bac899afd2279d6f82903cbd3698995a8fe5e4d8a79f3",
+    "scripts/figma_mcp.py": "649e56a35161f94cd2b12b9827435244e2b8a49c29e0ecf2cfc23f10266427fb",
+    "scripts/sync_baseline.py": "52be896d788e6732e8a54b617ed700ec05ca75b13cc6b5eae09f3d11475047eb",
+    "scripts/snapshot.js": "7ed2b7ffa34b8b37e782781019cddc46fbdf9b1462d1708997064e86c676dd18",
+    "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
+    "scripts/module_decisions.py": "7bec6fe98892dd4a24cd6e3733db973541f43d2a70245e63151143cc1e706792",
+    "scripts/inspect.js": "38c063e1112581fa92c74b29955663ed015204401cc808d24fb8994c5051dac3"
+  }
+}
