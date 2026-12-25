@@ -1,13 +1,13 @@
 {
-  "version": "1.4.0",
-  "notes": "按历史记录复用问题编号，逐件验证动画摘要及交付版本",
+  "version": "1.4.1",
+  "notes": "按设计文件自动生成阶段和交付自检导航",
   "files": {
-    "SKILL.md": "e7a7e6d4cc40efadb87a1af32a3e84bfdcee18193681a60f8783568cb8f1976b",
+    "SKILL.md": "6a44a6e0152512dad2d657736ba04a84fd42c92cfca11fdbd3002f676af68955",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/delivery.py": "c33530b803571b29b6149caf9c99ea243eb8949f52d18a0e441b2986becaea95",
     "scripts/client.py": "7731773d9da7a758f340d6d7e6c3cfd6e531dc3921cfd0b1a05313e029957a45",
     "scripts/figma_mcp.py": "649e56a35161f94cd2b12b9827435244e2b8a49c29e0ecf2cfc23f10266427fb",
-    "scripts/self_check.py": "6b6293389be6f62d5d95d1d282d6102212d7561e91227eba7cb8686c0aa202bc",
+    "scripts/self_check.py": "2e2e4dea030fdfc0c29089779d2e487349f7a01f1a73bb5a18d423824dc1b680",
     "scripts/snapshot.js": "633ec705b7654b6ed615b27437a3d0ad2de1573f40e466dcaecb5be909274d79",
     "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
     "scripts/inspect.js": "2e6fb2fc25d2be4e5539bc0c03348d96e20a61f1a5871a6bdc6697a601ef4c6d"

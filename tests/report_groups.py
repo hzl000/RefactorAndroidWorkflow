@@ -20,3 +20,12 @@ with tempfile.TemporaryDirectory() as out:
         assert label in md.split('## '+title)[1].split('## ')[0] and md.count(label)==1
     assert '|S7|' in md and '|X1|' in md
 print('report groups passed')
+with tempfile.TemporaryDirectory() as out:
+    p=save(check(),out)[0]
+    index=p.parent.parent/'README.md'
+    index.write_text('Personal notes\n'+index.read_text())
+    q=save(audit('B','stage',reader={'A':a,'B':b}.__getitem__),out)[0]
+    latest=save(check(),out)[0]
+    s=index.read_text()
+    assert s.startswith('Personal notes') and p.name not in s
+    assert 'stage/'+q.name in s and 'delivery/'+latest.name in s

@@ -220,6 +220,25 @@ def save(r,folder):
     path=folder/(name+'.md')
     path.write_text('\n'.join(lines)+'\n',encoding='utf8')
     (folder/(name+'.json')).write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf8')
+    # Keep stage and delivery separate, including failed reports.
+    index=folder.parent/'README.md'
+    marker='<!-- design-self-check -->'
+    old=index.read_text(encoding='utf8') if index.exists() else ''
+    links=['## 当前自检报告','', '交付前看交付自检。阶段自检只覆盖当次范围。','']
+    for mode,title in [('delivery','交付自检'),('stage','阶段自检')]:
+        reports=sorted((folder.parent/mode).glob('*.md'))
+        if reports:
+            latest=reports[-1]
+            links.append(f'- [{title}]({mode}/{latest.name})')
+    text=marker+'\n'+'\n'.join(links)+'\n'+marker
+    parts=old.split(marker)
+    if len(parts)==3:
+        content=parts[0]+text+parts[2]
+    elif len(parts)==1:
+        content=(old.rstrip()+'\n\n' if old else '')+text+'\n'
+    else:
+        raise ValueError('自检导航标记不完整，请保留原报告并核对 README.md')
+    index.write_text(content,encoding='utf8')
     return path,summary,bool(counts['P0']+counts['P1'])
 
 if __name__=='__main__':

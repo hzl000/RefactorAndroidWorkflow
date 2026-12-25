@@ -1,8 +1,8 @@
 {
-  "version": "1.3.0",
-  "notes": "核对源码行段和 SHA-256，回读隐藏实例绑定",
+  "version": "1.3.1",
+  "notes": "按用途生成项目导航和功能需求索引",
   "files": {
-    "SKILL.md": "d8c10fa29718ae676bd15332861ed7171768cc3e5ac230760c0b606548102047",
+    "SKILL.md": "653448ddce314e519c648dbfb5350021adf70a9ac7ef236437521d945c0ac9b9",
     "references/common.md": "0bd700b3c4697949a915a2b4fe7d99967e464f63688e6eabecc11e742ca29dd0",
     "references/motion.md": "0e961b8f665eb7fd25e5d6b66407c6057a74911ccf4e11fff7cd94edd218b1bb",
     "references/pdf.md": "25a2f0ddfa3da0c75a52cbc3358f9a36728fb2ff259d6fb4b2427e7bae9e7a58",

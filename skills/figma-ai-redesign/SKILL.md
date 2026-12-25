@@ -73,3 +73,9 @@ inspect 输出 motions。先查看 ANIMATIONS 分区，按动画 ID 汇总使用
 Skill 3 figma-design-self-check 交付自检通过后，从同一修订版的 B 保存本地副本 B.fig。交付该文件、自检 MD、源 B 标识和 rev、配套动画 ZIP 和指定的自定义字体（如有）。记录文件名和可取得的 SHA-256。B 链接可选。导出前若改动，重新自检。保留设计侧 A、B 和自检历史。返修按用户确认编号，在原 B 用 owner、variant、action、slot 定位，核实状态和入口后再改。不得依赖开发侧副本权限。
 
 每个问题记录稳定的 scope、rule 和适用的 action、variant、slot。同一问题复用编号，新增编号避开历史编号。保留各轮 JSON 在相同报告根目录。
+
+## 产物导航
+
+用业务用途命名文件夹，禁止用 skill 加序号命名。Skill 编号和名称仅用于说明执行者。每轮保存后向使用者提供一个可点击的首读入口，先写结论、需谁决定什么和下一步，再链接详细 MD。无需使用者从时间戳或 JSON 猜测当前版本。保留旧报告和已确认决定。已有人工 README 只更新本流程负责的部分。
+
+改版进度保存在 B。在设计工作区需要落盘时用 design-redesign/README.md 说明当前 B、修订、检查结果及下一步。开发项目归档到 docs/analysis/design-redesign/。自检报告由 figma-design-self-check 维护，设计师无需访问开发项目。不要将测试报告当成设计交付。

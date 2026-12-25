@@ -1,8 +1,8 @@
 {
-  "version": "1.4.0",
-  "notes": "核对动画包与 B 稿登记摘要，明确 B.fig 交付和返修定位",
+  "version": "1.4.1",
+  "notes": "统一改版记录目录和交付入口",
   "files": {
-    "SKILL.md": "701ca5485a1047ef80365ced3975614110ffb8ef192329731f5f4288f0d80e53",
+    "SKILL.md": "17c1d80cdb8021aa846b1f8f3842fcb3389badc8c003ef9fffbf3eda3742567b",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/figma_transport.js": "cd60624c16174a72bf37e8f424994971e4abd228aeaaa479f1191794cb9399b1",
     "scripts/ex_guard.py": "45d6d7ed01e9dcd3a132513999f538341e4e7ce0c4d9416d4e610e47316df7a2",

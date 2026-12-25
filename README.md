@@ -14,6 +14,20 @@
 | [Skill 4 figma-design-acceptance](docs/workflow.md#skill-4--figma-design-acceptance) | 开发 | 对照原 PRD 和映射的验收报告 | 方案阶段 |
 | [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
 
+## 生成的文件从哪里看
+
+开发侧先打开项目的 `docs/analysis/README.md`。这里按用途列出当前报告和待决定事项。设计师独立使用时直接打开会话返回的自检 MD，在 `~/FigmaChecks/<文件标识>/README.md` 查看最近的交付和阶段报告。指定输出路径时以该路径为准。
+
+|需要了解什么|开发侧 docs/analysis/ 下的入口|
+|---|---|
+|进度和业务需求|PROGRESS.md、prd/README.md|
+|原稿覆盖范围|UI_COVERAGE.md|
+|设计改版和设计师自检归档|design-redesign/、design-self-check/|
+|是否需要返工|design-acceptance/README.md|
+|采用哪版需求、开发还要验证什么|development-handoff/README.md|
+
+目录按实际完成的阶段生成。历史验收中的映射仅用于追溯。请按当前入口选用已确认的开发交接记录。JSON 用于自动核对，保留在原位置。
+
 ## 如何看报告
 
 - **必须修改** 是已确认且影响验收的问题。先看整改要求和复验标准。
