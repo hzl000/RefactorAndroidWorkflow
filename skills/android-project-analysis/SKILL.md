@@ -11,6 +11,14 @@ description: 分析成熟 Android 原项目，反向整理模块 PRD、UI 与源
 
 # 建立原项目基线
 
+## 源码版本追溯
+
+在原 Android 项目根目录运行 `python3 <技能目录>/scripts/source_version.py --variant <实际构建变体> --stage start`。恢复开发时使用 resume，最终交付前使用 delivery，历史项目补查使用 review。变体尚未确定时填 unknown，确认后重新采集。每次独立保存 docs/analysis/source-versions 下的 MD 和 JSON，不覆盖历史。此处记录 Android 仓库，不使用 Skill 仓库的提交。
+
+PROGRESS.md 和开发侧交付记录列出分支、完整提交号、标签、构建变体、未提交改动及本次记录链接，明确对应的 Figma A 版本。ui-map.json 与 ACTION_MAP.json 的 commit 使用实际核验过的完整提交号，另用 sourceVersion 关联相对于 docs/analysis 的记录路径。若未提交变更参与分析，应列出影响模块和证据，说明仅凭提交号不能还原。Git 忽略的构建配置、子模块内部修改等另记影响，勿记录密钥、凭据及远端地址。
+
+跨批次比较 changedFields、mismatches 和历史记录。提交、相关文件或变体变化时，复核受影响的 PRD、源码证据、截图和 Figma A，再更新映射；禁止只改 commit 消除差异。无 Git 或没有提交时明确标记并继续分析，不虚构历史版本，不替用户提交、切换分支或打标签。源码版本信息仅开发侧保留。
+
 读取 references/common.md。仅 PDF 产品再读 references/pdf.md。以用户指定范围为准，默认全项目。阶段验证明确范围及未覆盖项。记录当前提交、未提交变更和使用的构建变体，原项目只读分析，产物放在 docs/analysis/。
 
 1. 在项目根运行 python3 <技能目录>/scripts/inventory.py app/src/main docs/analysis/inventory.json。按实际源码集增加模块并分别输出。结果只是 Kotlin 线索。逐项检查 Manifest 入口、跳转目标、Compose 调用、XML、Activity、Fragment、View、Java、嵌套弹层、动态资源和自绘。追踪 ViewModel、状态流、事件处理、生命周期、商业化分支和返回路径。清除预览、死代码和同名误匹配，未解析项列入缺口。

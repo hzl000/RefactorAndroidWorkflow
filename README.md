@@ -46,6 +46,8 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-proje
 生成包含页面、弹窗、状态及动画引用的 Figma A。完成后给我原稿链接、检查结果和待确认项。
 ```
 
+Skill 1 在分析开始、续作和交付时记录 Android 仓库的 Git 版本、构建变体及未提交改动。开发侧版本记录保存在 `docs/analysis/source-versions/`，由 `PROGRESS.md` 关联到 Figma A。
+
 人工确认后，在 Figma 文件菜单选择「保存本地副本」。把 **A.fig 和本页链接** 发给设计师，附上 Skill 1 的映射计数。开发侧保留原稿、版本和源码映射，无需开放原稿编辑权限。也可沿用允许复制的在线 A 链接。
 
 ## 设计侧使用指南
