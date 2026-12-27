@@ -32,19 +32,26 @@ def archive(a):
     dest=Path('delivery')/a.stage/a.revision
     if dest.exists() or dest.is_symlink() or dest.parent.is_symlink() or Path('delivery').is_symlink():
         raise ValueError('交付路径已存在或指向链接，请检查已有归档')
-    if subprocess.run(['git','check-ignore','-q',str(dest/'debug.apk')]).returncode:
+    apks={'debug':a.debug.name}
+    if a.release:
+        apks['release']=a.release.name
+        if a.debug.name.casefold()==a.release.name.casefold():
+            apks={kind:kind+'/'+name for kind,name in apks.items()}
+    if any(subprocess.run(['git','check-ignore','-q',str(dest/name)]).returncode for name in apks.values()):
         raise ValueError('先设置 delivery/ 忽略规则')
     data=dict(commit=head,tag=tag,version=a.version,built=a.built,
-              archived=datetime.datetime.now().astimezone().isoformat(),files={})
+              archived=datetime.datetime.now().astimezone().isoformat(),files={},apks=apks)
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         folder=Path(tmp)/'payload'
         folder.mkdir()
-        for name,path in [('debug.apk',a.debug),('release.apk',a.release),('mapping.txt',a.mapping)]:
+        for kind,path in [('debug',a.debug),('release',a.release),('mapping',a.mapping)]:
             if path is None:
                 continue
-            if not path.is_file() or not path.stat().st_size or path.suffix!=Path(name).suffix:
+            name='mapping.txt' if kind=='mapping' else apks[kind]
+            if not path.is_file() or not path.stat().st_size or path.suffix!=('.txt' if kind=='mapping' else '.apk'):
                 raise ValueError('交付文件缺失或类型错误 '+name)
+            (folder/name).parent.mkdir(exist_ok=True)
             shutil.copyfile(path,folder/name)
             data['files'][name]=checksum(folder/name)
             if checksum(path)!=data['files'][name]:

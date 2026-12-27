@@ -47,8 +47,10 @@ def check(path,debug,version):
     return pkg[1],sorted(fingerprints)
 
 def verify_payload(folder,data):
-    if 'release.apk' in data['files'] and data['files']['debug.apk']==data['files']['release.apk']:
+    apks=data.get('apks',{'debug':'debug.apk','release':'release.apk'})
+    debug,release=apks['debug'],apks.get('release')
+    if release in data['files'] and data['files'][debug]==data['files'][release]:
         raise ValueError('不能把同一 APK 当作两种构建')
-    identity=check(folder/'debug.apk',True,data['version'])
-    if 'release.apk' in data['files'] and check(folder/'release.apk',False,data['version'])!=identity:
+    identity=check(folder/debug,True,data['version'])
+    if release in data['files'] and check(folder/release,False,data['version'])!=identity:
         raise ValueError('两个包的应用标识或签名不同')

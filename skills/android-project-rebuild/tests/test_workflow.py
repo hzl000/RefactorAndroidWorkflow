@@ -77,5 +77,20 @@ class Workflow(unittest.TestCase):
         with patch('archive.verify_payload'):
             self.assertEqual(json.loads(archive(a).read_text())['commit'],git('rev-parse','HEAD'))
         with self.assertRaises(ValueError):archive(a)
+        manifest=json.loads(Path('delivery/P3/reader-r1/manifest.json').read_text())
+        self.assertEqual(manifest['apks'],{'debug':'test.apk'})
+        self.assertIn('test.apk',manifest['files'])
         a.stage='P5'
         with self.assertRaises(ValueError):archive(a)
+
+        git('tag','stage/P5-reader-r1')
+        a.debug=apk.rename('build/app-demo-debug.apk')
+        a.release=Path('build/app-demo-release.apk')
+        a.release.write_bytes(b'release')
+        a.mapping=Path('build/mapping.txt')
+        a.mapping.write_text('mapping')
+        with patch('apk_check.check',return_value=('demo',['cert'])) as checked:
+            result=archive(a)
+            self.assertEqual([c.args[0].name for c in checked.call_args_list],[a.debug.name,a.release.name])
+        for apk in [a.debug,a.release]:
+            self.assertEqual((result.parent/apk.name).read_bytes(),apk.read_bytes())
