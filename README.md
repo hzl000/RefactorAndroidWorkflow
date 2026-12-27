@@ -12,7 +12,7 @@
 | [Skill 2 figma-ai-redesign](skills/figma-ai-redesign) | 设计 | Figma B、增量检查和续作进度 | 已实现 |
 | [Skill 3 figma-design-self-check](skills/figma-design-self-check) | 设计 | 阶段自检、交付前全量自检和 MD 报告 | 已实现 |
 | [Skill 4 figma-design-acceptance](skills/figma-design-acceptance) | 开发 | 设计验收、源码更新决策和开发交接 | 已实现 |
-| [Skill 5 android-project-rebuild](docs/workflow.md#skill-5--android-project-rebuild) | 开发 | 新项目、阶段 APK 和自测记录 | 方案阶段 |
+| [Skill 5 android-project-rebuild](skills/android-project-rebuild) | 开发 | 确认开发计划后分阶段重写、交付 APK 和维护 | 已实现 |
 
 ## 生成的文件从哪里看
 
@@ -38,13 +38,13 @@
 
 已安装旧版的同事请先执行下方对应角色的安装提示词一次。旧版没有检查入口，无法主动提醒。
 
-Skill 1–4 独立管理版本。每天首次调用时检查 GitHub main，有新版时由 Codex 展示更新内容并询问。确认后备份、安装并重新读取说明。未确认、网络不可用或发现本地修改时保留本地版。需安装 Git 并能访问仓库。
+Skill 1–5 独立管理版本。每天首次调用时检查 GitHub main，有新版时由 Codex 展示更新内容并询问。确认后备份、安装并重新读取说明。未确认、网络不可用或发现本地修改时保留本地版。需安装 Git 并能访问仓库。
 
 随时可以告诉 Codex「立即检查 Skill 2 的更新」或「把 Skill 3 回滚到上次备份」。检查记录和备份在 `~/.local/share/RefactorAndroidWorkflow/`，按技能和安装路径隔离。
 
 ## 开发侧使用指南
 
-在 Codex 打开原 Android 项目，先完成原稿交付，收到设计稿后再执行第 3、4 步。
+在 Codex 打开原 Android 项目，先完成原稿交付，收到设计稿后执行第 3、4 步，交接就绪后执行第 5 步。
 
 **1. 安装或更新 Skill 1 `android-project-analysis`**
 
@@ -82,6 +82,24 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 ```
 
 在线交付时直接提供源 B 链接并注明无需导入。先看 `docs/analysis/README.md`，按编号确认返修范围和版本选择。设计师只接收你确认的返修清单。
+
+**5. 安装 Skill 5 `android-project-rebuild` 并生成待确认计划**
+
+开发机需 Python 3.10+、Git、Android 工具链、本仓库的 Skill 1 和 4，以及团队另行提供的 `android-create-project` 与 `android-config-isolation`。后两项不随本仓库分发。四个依赖放在同一可信的技能安装根目录，设置方法见 [Skill 5](skills/android-project-rebuild/SKILL.md)。
+
+```text
+请使用 $skill-installer 安装以下 Skill。保留已有本地修改。
+https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-project-rebuild
+```
+
+在原工程中使用下面的提示词，可附上动画 ZIP。
+
+```text
+使用 $android-project-rebuild，根据 docs/analysis/README.md 中的当前开发交接生成完整计划。
+先给我计划链接和待确认事项，等我批准再创建工程。
+```
+
+先看原项目交接目录中的 PLAN.md。批准后，在新项目从 `docs/README.md` 看进度、最新可安装 APK、验收重点和未解决问题。恢复时可说「使用 $android-project-rebuild 继续当前工程，保留手工改动」。阶段间无需重复批准。仅本地提交和打 Tag，不自动上传发布。验收反馈仍由 Skill 5 处理。
 
 ## 设计侧使用指南
 

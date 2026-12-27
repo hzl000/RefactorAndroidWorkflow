@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "notes": "首次发布。计划确认后再建工程，支持按模块独立重写、对照自测、阶段交付和验收修复",
+  "files": {
+    "SKILL.md": "b4c0dee954185583e17a7afc6ec298602beca7229e76e7744dd96ef470aec5fb",
+    "references/permissions.md": "3f1b422be179f8dce0a2a63b7a77ab44e6716ab764d7c7f2316435f32aa89c95",
+    "references/architecture.md": "580e067eafdd482ab45a61a1f28845169640da53191a8405ff92d629cfc375dc",
+    "references/common.md": "8e69a1981150d17dd3ec13c13c1c981eb2b6b30ff5a4b060ecc59ab2ff29d6e0",
+    "references/commercial.md": "dd5a2b2c1f7c984b5803bda66fa13b47e93fdefbdd5a74c59f886e7f5118c085",
+    "references/rewrite.md": "c6d76bf5a69423fbb8025a7b62c437c5c662d5010fd5e77fbf9d7b2753a6a6da",
+    "references/testing.md": "4e8c8181e51243872e3f98f15f83e608768a87ae7998996ffe2030d272eec6c3",
+    "references/coding.md": "bf9d9296adc748163466de677cdcfb900ab9550a73d023d742add3f90cc73edd",
+    "references/delivery.md": "a095d353da331fcf6eeb9b9126d4a13c9fcf10bed5d1f023954c712de181d782",
+    "references/documentation.md": "aad96a8c038bf584df4fcffdfc20471cb9cc9ef61a0b48798ba158bceea450c6",
+    "references/pdf.md": "549a0d25ac1aa0b7a4c103bb0f19d1a805fe253d5cb237ebf3b152e751b0e206",
+    "references/ui.md": "1337b0a00c7a4bdf0ffc0f22aae94c37db533d5eea9dcdf5338dc8b3c90d1272",
+    "tests/test_workflow.py": "8a3f40a9fcb7e5bf51b3b27506d5c912dcf0656566282a7a2ed658d561bdc3d7",
+    "agents/openai.yaml": "70562053da558c653ce2806031a8a86d6c15e3c84e69f7949117fc0a15113b78",
+    "scripts/plan.py": "5440ea9e93df4e12af4ab99af939183227a466ccc5f8f455b4fde2edd0a235f5",
+    "scripts/review.py": "4880b7d371c24d026f94e5f3b42a2567e65c18deb3aadecdadab72981bfbbf4c",
+    "scripts/archive.py": "17c227afd1f561aa90f6696e7e69389bf18c9f07d17a4918cfc1b34762454342",
+    "scripts/workflow_version.py": "44a6bb307a87d075df2b699299c84cc1a16dfb3eeeab893050c8970527f6e806",
+    "scripts/preflight.py": "5cb5ccdc79fd5b1126d170b38da229282aa6f796c2bfdb52c44bc2a49d3582ab",
+    "templates/module.md": "c988bcc85a38d4599dc4259057411ac4436752b010bb21ebd0d05ea19d81eed7",
+    "templates/development-state.json": "21c17973776f24dd464e8e4d28c6cff8e14c369a324942ce8aeea7046292d155",
+    "templates/brief.md": "9325f9e103d06977bc30dcbad81a0e99155efaf0cda77771439dfeb78f59ae9f"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "project": null,
+  "approvedPlan": null,
+  "baseline": {"sourceCommit": null, "designFile": null, "revision": null, "digest": null},
+  "effectiveChanges": [],
+  "stage": null,
+  "modules": [],
+  "openIssues": [],
+  "visualAttempts": {},
+  "lastCommit": null,
+  "deliveries": [],
+  "acceptance": "未验收",
+  "resumeAt": null
+}

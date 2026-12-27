@@ -50,13 +50,17 @@
 
 ## Skill 5 · android-project-rebuild
 
+[执行说明](../skills/android-project-rebuild/SKILL.md) · [文档入口](../skills/android-project-rebuild/references/documentation.md) · [分阶段交付](../skills/android-project-rebuild/references/delivery.md)
+
+先在已确认交接目录生成计划，等用户明确批准后再建工程。锁定已接受的原项目版本，不主动检查原项目远端。P0 初始化，P1 设计系统，P2 基础页面，P3 逐模块，P4 商业化，P5 清理及完整回归。P0–P4 提供 Debug，P5 同时提供 Debug 和 Release。
+
 先制定模块依赖、阶段目标及验收用例。读取对应 PRD、变更记录和映射后开发。采用成熟主流 Android 技术栈，允许沿用原技术架构。可查阅原源码，先提炼原理，再独立设计目录、职责、类、函数和命名。禁止复制、机械改名、语句调序或无意义改写。检查行为一致性及实现独立性。更换成熟实现原理前须确认。
 
 保留入口、条件分支、执行顺序、汇合点、生命周期和异常处理。遇到规格缺口回查源码，未知异常走统一失败处理。开发时发现视觉遗漏，按 B 风格补齐，在阶段 MD 记录 UI ID、遗漏、依据、实现和截图，无需回写 B。
 
 ### 创建与商业化
 
-- 复用 android-create-project 的创建与精简步骤。现有一键流程会把 namespace 对齐 applicationId，接入时应分步指定新源码包与 namespace。复用 android-config-isolation 管理 applicationId、签名和 flavor。商业化自测使用原包名和匹配配置，核对最终 APK 的实际包名。
+- 复用 android-create-project 的创建与精简步骤。创建器先按新生成的 ID 完成源码和 namespace 对齐，其后只迁移原项目必要配置值与文件，保留新 namespace、目录和 flavor。Debug 和 Release 使用隔离配置中的同一签名。复用 android-config-isolation 管理 applicationId、签名和 flavor。商业化自测使用原包名和匹配配置，核对最终 APK 的实际包名。
 - 从完整产品需求出发，保留文件权限及分支。android-restore-white-package 属于独立发布流程，开发阶段仅参考其商业化识别方法。
 - 可复用 Firebase、Adjust、Meta、FA SDK AAR、内部广告 AAR 和配置隔离方案。沿用商业化策略与执行时机，重写调用层。既有埋点事件可复用，清空 Adjust 事件配置，后续按确认内容补充。
 - 识别原广告实现。已有 AAR 直接复用，自封装逻辑迁移到广告 AAR。宿主只填充配置并调用展示，加载、缓存和频控由 AAR 处理。现有 AAR 能力优先，差异记录并反馈，宿主不补写缺失策略。
@@ -71,11 +75,11 @@
 
 使用两个独立模拟器分别安装原项目和新项目，统一机型、系统版本、分辨率、密度、字体缩放、语言和样本数据。ADB 指定设备序列号执行。功能对照原项目和 PRD，视觉对照 B。覆盖核心流程、常见分支、取消及失败场景、关联回归，避免无谓极端测试。记录预期、实际、截图及必要日志。失败后修复复测，无法执行标记未验证，构建成功单独记录。
 
-每个完成阶段自动创建独立 Git Commit 和阶段 Tag。建议按以下顺序交付，命名为默认约定。
+每个可运行模块自测后提交，交付修订创建独立本地 Tag。
 
-1. 构建累计功能 APK 并自测。按阶段和修订号归档，如 artifacts/P01-r1/，保存 APK、截图和 SHA-256。保留历史版本。
-2. 更新 docs/stages/P01.md 和 docs/PROGRESS.md，记录预定 Tag、APK 路径及校验值、测试结果、遗留问题、开发状态、人工验收状态和下一步。决策写入 DECISIONS.md，问题写入 ISSUES.md，需求变化写入需求变更记录。
-3. 仅提交本阶段相关源码和记录，给该提交打本地 Tag，如 stage/P01-r1。校验 Tag 指向及 APK 校验值，将提交哈希与 Tag 写入归档清单。修复后递增修订号，保留旧 Tag。中断恢复时先核对已有提交、Tag 和产物，补齐缺项。
+1. 构建累计功能 APK 并自测。按阶段和修订号归档，如 delivery/P3/reader-r1/，保存 APK 和 SHA-256。截图放入 docs/visual-review/ 或 docs/testing/ 的本地忽略区。保留历史版本。
+2. 更新 docs/README.md、docs/development/modules/ 下的模块记录和 docs/development/PROGRESS.md，记录预定 Tag、APK 路径及校验值、测试结果、遗留问题、开发状态、人工验收状态和下一步。决策写入 DECISIONS.md，问题写入 ISSUES.md，需求变化写入需求变更记录。
+3. 仅提交本阶段相关源码和记录，给该提交打本地 Tag，如 stage/P3-reader-r1。校验 Tag 指向及 APK 校验值，将提交哈希与 Tag 写入归档清单。修复后递增修订号，保留旧 Tag。中断恢复时先核对已有提交、Tag 和产物，补齐缺项。
 4. 人工待验收不阻塞下一阶段。局部阻塞记录影响并继续独立模块。新会话先读进度、决策、问题和阶段记录，再对照相关 PRD、变更及 Git 状态恢复。最终执行完整功能及商业化回归，交付完整项目、APK 和验证记录。
 
 ## 跨阶段动画规则
