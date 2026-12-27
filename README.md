@@ -85,6 +85,8 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 
 **5. 安装 Skill 5 `android-project-rebuild` 并生成待确认计划**
 
+实施与已有项目整改需 Pillow、可用的 Figma 连接及独立视觉验收 Agent。详见[视觉验收规则](skills/android-project-rebuild/references/visual.md)。在新项目查看 `docs/visual-review/README.md`。研发候选包和正式视觉验收分开，缺证据的候选包不能标为完整交付。
+
 开发机需 Python 3.10+、Git、Android 工具链、本仓库的 Skill 1 和 4，以及团队另行提供的 `android-create-project` 与 `android-config-isolation`。后两项不随本仓库分发。四个依赖放在同一可信的技能安装根目录，设置方法见 [Skill 5](skills/android-project-rebuild/SKILL.md)。
 
 ```text
@@ -92,7 +94,7 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-project-rebuild
 ```
 
-在原工程中使用下面的提示词，可附上动画 ZIP。Skill 5 v1.1 首次使用会依据 [验收凭据规则](skills/android-project-rebuild/references/common.md#验收凭据) 核对同轮报告和独立映射，保存本地 acceptance-proof.json。旧交接缺少证据时先回到 Skill 4 核实。计划列出每个阶段对应的需求文档。APK 归档需要 Android SDK Build Tools 中的 aapt2 和 apksigner。
+在原工程中使用下面的提示词，可附上动画 ZIP。Skill 5 v1.2 首次使用会依据 [验收凭据规则](skills/android-project-rebuild/references/common.md#验收凭据) 核对同轮报告和独立映射，保存本地 acceptance-proof.json。旧交接缺少证据时先回到 Skill 4 核实。计划列出每个阶段对应的需求文档。APK 归档需要 Android SDK Build Tools 中的 aapt2 和 apksigner。
 
 ```text
 使用 $android-project-rebuild，根据 docs/analysis/README.md 中的当前开发交接生成完整计划。

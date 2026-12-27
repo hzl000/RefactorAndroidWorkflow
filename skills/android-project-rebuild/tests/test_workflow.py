@@ -89,8 +89,12 @@ class Workflow(unittest.TestCase):
         a.release.write_bytes(b'release')
         a.mapping=Path('build/mapping.txt')
         a.mapping.write_text('mapping')
+        with patch('apk_check.check',return_value=('demo',['cert'])):
+            with self.assertRaisesRegex(ValueError,'index.json'): archive(a)
+        a.candidate=True
         with patch('apk_check.check',return_value=('demo',['cert'])) as checked:
             result=archive(a)
+            self.assertEqual(json.loads(result.read_text())['visualStatus'],'candidate')
             self.assertEqual([c.args[0].name for c in checked.call_args_list],[a.debug.name,a.release.name])
         for apk in [a.debug,a.release]:
             self.assertEqual((result.parent/apk.name).read_bytes(),apk.read_bytes())

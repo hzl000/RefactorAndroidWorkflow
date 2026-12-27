@@ -57,6 +57,17 @@ def archive(a):
             if checksum(path)!=data['files'][name]:
                 raise ValueError('复制期间产物变化')
         verify_payload(folder,data)
+        scope=getattr(a,'visual',None)
+        data['visualStatus']='candidate'
+        if a.stage=='P5' and not getattr(a,'candidate',False):
+            from visual import check
+            data['visualEvidenceSha256']=check(final=True,apk=folder/apks['debug'],release=folder/apks['release'])
+            data['visualStatus']='verified'
+        elif scope:
+            from visual import check
+            data['visualEvidenceSha256']=check(scope,apk=folder/apks['debug'])
+            data['visualStatus']='sample-verified'
+            data['visualScope']=scope
         (folder/'manifest.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         folder.rename(dest)
     return dest/'manifest.json'
@@ -70,4 +81,6 @@ if __name__=='__main__':
     p.add_argument('--debug',type=Path,required=True)
     p.add_argument('--release',type=Path)
     p.add_argument('--mapping',type=Path)
+    p.add_argument('--candidate',action='store_true',help='明确标记未验收候选包')
+    p.add_argument('--visual',nargs='+',help='静态和真实样本均通过的归属 ID')
     print(archive(p.parse_args()))

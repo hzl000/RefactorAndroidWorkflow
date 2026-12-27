@@ -18,3 +18,5 @@ P0–P4 交付 Debug。P5 清理临时代码、无用日志、测试数据、占
 归档使用已安装的 Android SDK Build Tools（aapt2 和 apksigner）。--built 填实际构建时间，示例 2026-12-27T10:00:00+08:00。核验 APK 结构、签名、版本、可调试标志和两包的一致性。还要对照隔离配置及 Gradle 构建记录，验证包名、签名和混淆映射确属该构建。脚本不能单凭可调试标志证明具体 flavor 或源码来源，也不能代替安装验证。
 
 归档和文档链接保留 Gradle 输出的 APK 原始文件名（含已有 flavor）。若两种构建同名则按 debug/、release/ 分目录保存。按 manifest.json 的 apks 字段定位相对路径。
+
+归档前按 visual.md 校验。P0 启动壳不作视觉验收。P1–P4 默认是候选，传 --visual 加本轮归属 ID 列表仅证明这些样本通过。P5 默认强制校验全局及最终复核。缺证仅可显式 --candidate 留候选，不能称完成。visualStatus 不代表用户验收。
