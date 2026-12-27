@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "notes": "归档保留 Gradle 原始 APK 文件名，同名构建分目录保存。",
+  "version": "1.1.2",
+  "notes": "缩小系统版本测试范围。日常只用基准版本，API 起始版本验证只测该版本。",
   "files": {
     "SKILL.md": "60c997c4ca82cad311c36125eaa2fb3fb873051f0c8dd62f322eeb7e5b4b85ac",
     "references/permissions.md": "3f1b422be179f8dce0a2a63b7a77ab44e6716ab764d7c7f2316435f32aa89c95",
@@ -8,7 +8,7 @@
     "references/common.md": "2003eba788238e51abb3f6cdbb30f561375ebeca30ad10010b9ff2c007aa1011",
     "references/commercial.md": "dd5a2b2c1f7c984b5803bda66fa13b47e93fdefbdd5a74c59f886e7f5118c085",
     "references/rewrite.md": "c6d76bf5a69423fbb8025a7b62c437c5c662d5010fd5e77fbf9d7b2753a6a6da",
-    "references/testing.md": "4e8c8181e51243872e3f98f15f83e608768a87ae7998996ffe2030d272eec6c3",
+    "references/testing.md": "be47decb76035dd44a9ce804da137466537586db517942787483267e7bfc4061",
     "references/coding.md": "bf9d9296adc748163466de677cdcfb900ab9550a73d023d742add3f90cc73edd",
     "references/delivery.md": "40a065c4eaea83bee7d08e35e9bb533b8ce456a966eb1fb2a6f9b83fd0bb013e",
     "references/documentation.md": "aad96a8c038bf584df4fcffdfc20471cb9cc9ef61a0b48798ba158bceea450c6",
