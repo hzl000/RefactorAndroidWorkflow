@@ -11,9 +11,11 @@ description: Skill 5 android-project-rebuild。将已验收的 Figma B、PRD 和
 
 以本技能目录为 S。调用时在 S 下执行 `python3 -B scripts/workflow_version.py check`，离线继续。发现新版本时展示名称、版本、摘要，仅在用户确认更新后执行 `python3 -B scripts/workflow_version.py update --commit <返回的完整提交号> --confirm` 并重读说明。本地修改保留。手动检查加 --force，明确要求回滚才执行 rollback --confirm。该检查只针对工作流仓库。未经要求不检查原产品远端。
 
-- **计划**。先读 [通用边界](references/common.md)、[重写规则](references/rewrite.md)。从原工程 docs/analysis/README.md 定位已确认的 development-handoff 目录及验收报告，核对原始 A、B 实际副本、源 B、修订、源码版本、用户决定和遗留风险。优先读取明确指定的版本，不能按时间戳猜测。PDF 产品再读 [PDF 专项](references/pdf.md)。在原工程执行下列只读核验。使用 Python 3.10+。默认在同级技能目录或 ~/.agents/skills 查找，必要时两个命令均可加 --skills 指向同一可信安装根。参数均指实际路径，输出目录只能是已存在的交接目录。无 ZIP 可省略 --archive，缺失项如实标注。
+- **计划**。先读 [通用边界](references/common.md)、[重写规则](references/rewrite.md)。从原工程 docs/analysis/README.md 定位已确认的 development-handoff 目录及验收报告，核对原始 A、B 实际副本、源 B、修订、源码版本、用户决定和遗留风险。优先读取明确指定的版本，不能按时间戳猜测。PDF 产品再读 [PDF 专项](references/pdf.md)。在原工程执行下列只读核验。使用 Python 3.10+。默认在同级技能目录或 ~/.agents/skills 查找，必要时两个命令均可加 --skills 指向同一可信安装根。参数均指实际路径，输出目录只能是已存在的交接目录。首轮核对后在 H 生成 acceptance-proof.json，已有索引时跳过 evidence.py。证据改变时禁止自动刷新索引，回到 Skill 4 复核并另建交接轮次。无 ZIP 可省略 --archive，缺失项如实标注。
 
 ```sh
+# 仅首次建立本地证据索引时，先核实同轮目录 A 的验收报告和设计身份
+python3 -B "$S/scripts/evidence.py" --handoff "$H" --acceptance "$A"
 python3 -B "$S/scripts/preflight.py" --handoff "$H" --archive "$ZIP"
 python3 -B "$S/scripts/plan.py" --handoff "$H" --brief "$BRIEF" --archive "$ZIP"
 ```

@@ -1,6 +1,7 @@
 """Read only local, approved handoff inputs. No product network or project writes."""
 from pathlib import Path
 from collections import Counter
+from evidence import verify,source_files
 from zipfile import ZipFile
 import argparse, hashlib, json, shutil, subprocess, sys
 
@@ -26,13 +27,14 @@ def args(parser):
 def run(cmd):
     return subprocess.run(cmd, check=True, text=True, capture_output=True).stdout.strip()
 
-def attachments(motions, archive):
+def attachments(motions, archive, formats=None):
     warnings=[]
     files={}
     for mid,item in motions.items():
-        if item.get('timing') and not item.get('sha256'):
+        if (formats or {}).get(mid)=='code':
             continue
         if not item.get('file') or not item.get('sha256'):
+            require(not item.get('timing'),'文件动画不能用时序替代摘要 '+mid)
             warnings.append(mid+' 交付路径或摘要待核实')
             continue
         require(item['file'] not in files,'动画路径重复')
@@ -54,6 +56,7 @@ def inspect(a):
     h=a.handoff.resolve()
     require(base in h.parents and 'before-sync' not in h.parts and 'design-acceptance' not in h.relative_to(base).parts,'请指定开发侧当前交接目录')
     m=read(h/'mapping.json')
+    proof,verdict=verify(base,h)
     scope=m['验收基准']
     require(all(scope.get(k) for k in ('original','sourceB','file')) and scope.get('rev') is not None,'缺少设计身份')
     # Unchanged projects may carry their source identity only in the Skill 1 maps.
@@ -96,9 +99,10 @@ def inspect(a):
     require(rows and {r['action'] for r in rows}==set(actions['actions']),'功能覆盖不完整')
     prds=sorted(p for p in (base/'prd').rglob('*.md') if p.name!='README.md')
     require(prds,'没有功能需求文档')
-    files=[h/'mapping.json',h/'acceptance-readback.json',base/'ACTION_MAP.json',base/'ui-map.json',*prds]
+    files=[*proof,*source_files(base,v,ui,actions,decisions),h/'mapping.json',h/'acceptance-readback.json',base/'ACTION_MAP.json',base/'ui-map.json',*prds]
     files.extend(p for p in (decisions,h/'sync-evidence.json',base/'module-baselines.json',base/'PROJECT_RULES.md') if p.exists())
-    if (base/'ANIMATION_MAP.json').exists():
+    expected={}
+    if (base/'ANIMATION_MAP.json').exists() or m.get('动画'):
         files.append(base/'ANIMATION_MAP.json')
         expected={x['id']:x['format'] for x in read(files[-1])}
         require(set(expected)==set(m.get('动画',{})),'动画定义与交接不符')
@@ -109,7 +113,7 @@ def inspect(a):
             elif row.get('file'):
                 require(row['file']=='animations/'+mid+'.'+fmt,'动画路径不符 '+mid)
     inputs={str(p.relative_to(base)):digest(p) for p in files}
-    warnings=attachments(m.get('动画',{}),a.archive)
+    warnings=attachments(m.get('动画',{}),a.archive,expected)
     if run(['git','status','--porcelain','--','.',':!docs',':!skills']):
         warnings.append('存在本地源码变动，需对照已接受快照再确认')
     config=a.skills/'android-config-isolation'
@@ -121,7 +125,7 @@ def inspect(a):
         if not shutil.which(tool):
             warnings.append('未找到 '+tool)
     counts=Counter(r['prd'] for r in rows)
-    return dict(commit=head,rev=scope['rev'],variant=v.get('variant'),selected=selected,
+    return dict(verdict=verdict,commit=head,rev=scope['rev'],variant=v.get('variant'),selected=selected,
                 actions=len(actions['actions']),bindings=len(rows),components=len(m.get('组件关系',[])),
                 motions=len(m.get('动画',{})),archive=digest(a.archive) if a.archive else None,
                 prds={str(p.relative_to(base)):counts[str(p.relative_to(base))] for p in prds},

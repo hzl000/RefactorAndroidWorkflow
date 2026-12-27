@@ -92,14 +92,14 @@ https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/figma-design-
 https://github.com/hzl000/RefactorAndroidWorkflow/tree/main/skills/android-project-rebuild
 ```
 
-在原工程中使用下面的提示词，可附上动画 ZIP。
+在原工程中使用下面的提示词，可附上动画 ZIP。Skill 5 v1.1 首次使用会依据 [验收凭据规则](skills/android-project-rebuild/references/common.md#验收凭据) 核对同轮报告和独立映射，保存本地 acceptance-proof.json。旧交接缺少证据时先回到 Skill 4 核实。计划列出每个阶段对应的需求文档。APK 归档需要 Android SDK Build Tools 中的 aapt2 和 apksigner。
 
 ```text
 使用 $android-project-rebuild，根据 docs/analysis/README.md 中的当前开发交接生成完整计划。
 先给我计划链接和待确认事项，等我批准再创建工程。
 ```
 
-先看原项目交接目录中的 PLAN.md。批准后，在新项目从 `docs/README.md` 看进度、最新可安装 APK、验收重点和未解决问题。恢复时可说「使用 $android-project-rebuild 继续当前工程，保留手工改动」。阶段间无需重复批准。仅本地提交和打 Tag，不自动上传发布。验收反馈仍由 Skill 5 处理。
+先看原项目导航指向的 PLAN.md 或最新待确认修订版。批准后，在新项目从 `docs/README.md` 看进度、最新可安装 APK、验收重点和未解决问题。恢复时可说「使用 $android-project-rebuild 继续当前工程，保留手工改动」。阶段间无需重复批准。仅本地提交和打 Tag，不自动上传发布。验收反馈仍由 Skill 5 处理。
 
 ## 设计侧使用指南
 

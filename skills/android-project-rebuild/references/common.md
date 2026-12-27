@@ -8,3 +8,7 @@
 ## Skill 4 本地交接约定
 
 仅受信任的技能安装目录作为 --skills 输入。交接目录包含 mapping.json 及同轮 acceptance-readback.json。映射沿用 Skill 4 的验收基准、模块版本、actions、组件关系、动画和确认变更。源码版本取 current、variant，无增量项目可从 ui-map.json 的 sourceVersion 指向记录核对。涉及已采纳变更还需同轮 module-decisions.json、before-sync/、sync-evidence.json 供 Skill 4 verify 使用。无变更不要求伪造同步历史。核对报告结论与模块台账，明确排除项不能通过调用别处旧实现重新引入。脚本仅检查证据一致性，不能推断用户已批准。
+
+## 验收凭据
+
+选择 docs/analysis/design-acceptance 下实际验收轮次 A，手动复核其来源链接和待办。A/report.md 第一条非标题正文以 **通过** 或 **有条件通过** 开头，包含修订号（第 N 版或 rN）及原 A、交付 B 和当前副本的 Figma 链接。若有 report-grouped.md，同样核验。A/mapping.json 留存同轮组件关系、模块版本及动画，和当前交接独立比对。缺失、冲突或结论不符时由 Skill 4 核实，不能靠手改结论或复制交接文件到验收目录补证。不要因升级脚本自行改写旧报告。验收索引是本地变更检测，不能代替人工决定。每次确认前后都要比对计划末尾摘要。新规划按模板列出各阶段覆盖的 PRD，结合实际功能审查粒度。

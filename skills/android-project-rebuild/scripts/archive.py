@@ -1,6 +1,7 @@
 """Archive a verified local build after its local stage tag is created."""
 import argparse, hashlib, json, re, shutil, subprocess, tempfile, datetime
 from pathlib import Path
+from apk_check import metadata,verify_payload
 
 def git(*args):
     return subprocess.check_output(['git',*args],text=True).strip()
@@ -19,6 +20,7 @@ def archive(a):
         raise ValueError('最终交付需要 Release APK 和对应 mapping.txt')
     if bool(a.release)!=bool(a.mapping):
         raise ValueError('Release 及混淆映射必须配套')
+    metadata(a.version,a.built)
     tag='stage/'+a.stage+'-'+a.revision
     head=git('rev-parse','HEAD')
     if Path(git('rev-parse','--show-toplevel')).resolve()!=Path.cwd().resolve():
@@ -47,6 +49,7 @@ def archive(a):
             data['files'][name]=checksum(folder/name)
             if checksum(path)!=data['files'][name]:
                 raise ValueError('复制期间产物变化')
+        verify_payload(folder,data)
         (folder/'manifest.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
         folder.rename(dest)
     return dest/'manifest.json'
