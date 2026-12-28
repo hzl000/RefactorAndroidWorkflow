@@ -2,3 +2,6 @@ interface:
   display_name: "Android 新项目重构"
   short_description: "从已验收的设计与 PRD 制定开发计划，确认后分阶段重写、自测和交付 APK"
   default_prompt: "使用 $android-project-rebuild 读取当前项目的开发交接，先给我可确认的开发计划。"
+
+policy:
+  allow_implicit_invocation: false

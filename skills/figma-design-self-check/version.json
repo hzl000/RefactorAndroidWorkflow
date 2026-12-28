@@ -1,8 +1,9 @@
 {
-  "version": "1.4.1",
-  "notes": "按设计文件自动生成阶段和交付自检导航",
+  "version": "1.4.2",
+  "notes": "关闭自动触发，请用 $figma-design-self-check 显式调用。",
   "files": {
     "SKILL.md": "6a44a6e0152512dad2d657736ba04a84fd42c92cfca11fdbd3002f676af68955",
+    "agents/openai.yaml": "39bc293f73eec887e122ae129684eb5a0fe76d512f399377e39cf13771fa3571",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/delivery.py": "c33530b803571b29b6149caf9c99ea243eb8949f52d18a0e441b2986becaea95",
     "scripts/client.py": "7731773d9da7a758f340d6d7e6c3cfd6e531dc3921cfd0b1a05313e029957a45",

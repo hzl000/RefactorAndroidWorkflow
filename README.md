@@ -14,6 +14,8 @@
 | [Skill 4 figma-design-acceptance](skills/figma-design-acceptance) | 开发 | 设计验收、源码更新决策和开发交接 | 已实现 |
 | [Skill 5 android-project-rebuild](skills/android-project-rebuild) | 开发 | 确认开发计划后分阶段重写、交付 APK 和维护 | 已实现 |
 
+Skill 1–5 均需显式调用。启动阶段时输入 `$` 选择对应技能，或写出完整名称，例如 `$figma-design-self-check`。切换阶段或在新会话恢复时，请再次明确指定技能。
+
 ## 生成的文件从哪里看
 
 开发侧先打开项目的 `docs/analysis/README.md`。这里按用途列出当前报告和待决定事项。设计师独立使用时直接打开会话返回的自检 MD，在 `~/FigmaChecks/<文件标识>/README.md` 查看最近的交付和阶段报告。指定输出路径时以该路径为准。

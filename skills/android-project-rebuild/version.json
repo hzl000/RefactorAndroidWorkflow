@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "notes": "增加按模块静态及真实 UI 独立验收、既有工程视觉整改、证据与 APK 关联和 P5 归档校验。视觉检查需要 Pillow。",
+  "version": "1.2.1",
+  "notes": "关闭自动触发，请用 $android-project-rebuild 显式调用。",
   "files": {
     "SKILL.md": "28776aedff1640431a39e15c968ef10a84f9f2f5978cd5aed7a17438e1362be6",
     "references/permissions.md": "3f1b422be179f8dce0a2a63b7a77ab44e6716ab764d7c7f2316435f32aa89c95",
@@ -18,7 +18,7 @@
     "tests/test_visual.py": "44fb2e59b575f84e5d3a0c8ffd9bb5c8958b6abc5304523b6c7ae9963f3c0b6c",
     "tests/test_workflow.py": "5d2cd372fa2a3e194063c60d6d4f74929df6c0fbadf42c361e7a0c6683963806",
     "tests/test_guards.py": "3503f6fb79d818bd678b8efc3ec8f77dbbd44ac41e22713364bf734b94cba992",
-    "agents/openai.yaml": "70562053da558c653ce2806031a8a86d6c15e3c84e69f7949117fc0a15113b78",
+    "agents/openai.yaml": "7c68cb9397a474726e13e9e9346d93e4003e5ba79190aefb702f54fccdc17cd8",
     "scripts/plan.py": "33031ba7c55c8a37573d45e048b8d26b5cd0d25bcfab4030062fb084ba8aa0bb",
     "scripts/review.py": "4880b7d371c24d026f94e5f3b42a2567e65c18deb3aadecdadab72981bfbbf4c",
     "scripts/archive.py": "7dc3682b3090257131bf2b4dfcea24f6ac885ec066c698b7daed2b0fe25b31c0",

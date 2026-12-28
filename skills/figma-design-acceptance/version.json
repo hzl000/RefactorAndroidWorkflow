@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "notes": "首次发布开发侧验收，支持双通道、逐模块版本决策、需求同步和交接核验",
+  "version": "1.0.1",
+  "notes": "关闭自动触发，请用 $figma-design-acceptance 显式调用。",
   "files": {
     "SKILL.md": "792bc34b30c4f3712570540a0e9f5a595ebda2222f89cc00fc4173f829181894",
     "tests/test_sync.py": "d1bb84175332dc720b4a8e7bc5e2ab45a57f6db3c0e765cdfa5bf6ccfc0d564d",
@@ -9,6 +9,7 @@
     "tests/test_baseline.py": "e4f238c9c86d460588a68d5f3b81d6185380f13cc3d485521df70f8b9c118242",
     "tests/test_channels.py": "6db3adf26738570a34659380b09b3294f85c09e64c0140faa198b31749a708a5",
     "tests/test_decisions.py": "f04b0eb2a8aa154febc95abd92b866582f9ae9dace9c2f76b3332e842edb9ab8",
+    "agents/openai.yaml": "6b1cd45a0ad921c40933be42ae5332af27c3ce94c1657a4df43412bffd031525",
     "scripts/sha256.js": "79745d1faa41390b9b88854ff79421b2033f0ee230e9959cba8931cef5754b12",
     "scripts/source_impact.py": "c4aeceb30ea75b81e70cde37ba872d1c61e33736d4e4600126849cdd5027c8a4",
     "scripts/delivery.py": "a27a5401991d25bcdb84d5dc4785b691a6913f5310735fe84c9644151aee086f",

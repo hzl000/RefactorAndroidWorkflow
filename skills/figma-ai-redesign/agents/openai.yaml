@@ -1,0 +1,7 @@
+interface:
+  display_name: "Figma AI 改版"
+  short_description: "在 Figma A 副本上重新设计并保留功能映射"
+  default_prompt: "使用 $figma-ai-redesign 在 Figma A 副本上重新设计并保留功能映射。"
+
+policy:
+  allow_implicit_invocation: false

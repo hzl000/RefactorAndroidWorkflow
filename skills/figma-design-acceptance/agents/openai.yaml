@@ -1,0 +1,7 @@
+interface:
+  display_name: "Figma 开发侧验收"
+  short_description: "对照原始 Figma A 验收设计交付并整理开发交接"
+  default_prompt: "使用 $figma-design-acceptance 对照原始 Figma A 验收设计交付并整理开发交接。"
+
+policy:
+  allow_implicit_invocation: false
