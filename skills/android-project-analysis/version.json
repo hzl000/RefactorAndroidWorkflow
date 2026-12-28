@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
-  "notes": "按用途生成项目导航和功能需求索引",
+  "version": "1.3.2",
+  "notes": "关闭自动触发，使用 $android-project-analysis 显式启动原项目分析。",
   "files": {
     "SKILL.md": "653448ddce314e519c648dbfb5350021adf70a9ac7ef236437521d945c0ac9b9",
     "references/common.md": "0bd700b3c4697949a915a2b4fe7d99967e464f63688e6eabecc11e742ca29dd0",
@@ -8,7 +8,7 @@
     "references/pdf.md": "25a2f0ddfa3da0c75a52cbc3358f9a36728fb2ff259d6fb4b2427e7bae9e7a58",
     "references/design.md": "e7f0683aafecdffa570af3c0a463ffd98ad8e0d0eda21132b442ae3a2ec00a58",
     "references/actions.md": "b7b698f47a033298dbe49b31eecc8b89aa51b42cc14a37480bb39e7a78085268",
-    "agents/openai.yaml": "491088401461a80947841a74b39cde11547deb003640f2c080b73067295bfc4a",
+    "agents/openai.yaml": "075d412ef7aee51898b555bcb70b48267bdd4ddb57434dcb27924238959e84a2",
     "scripts/source_version.py": "100f81d59f9d784d5c890848d4292563639f232477d195e96d2403ebbd0f0dae",
     "scripts/check.py": "75a1b3319d88aabe2ea414e99765427621f0a06459029de8a743309fe8de95ac",
     "scripts/action_audit.js": "d4bc1e430ee3cf5d81ae1f378dea4badd8e5ee97afb43e678b753f0046c270db",
