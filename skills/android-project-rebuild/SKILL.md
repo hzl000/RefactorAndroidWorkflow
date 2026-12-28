@@ -11,6 +11,10 @@ description: Skill 5 android-project-rebuild。将已验收的 Figma B、PRD 和
 
 新建、续作、整改均先读 [视觉验收](references/visual.md)。执行时此流程优先于沿用离线证据、局部继续和旧版交付说明。双通道无法读取 B 时停止整个开发。P1 全局提取，按模块实时复核、静态还原、独立验收、接入业务、独立复验。未通过的范围只能交付候选包。已开发项目不重新建工程，缺证据一律待验，保留业务实现。
 
+## 恢复既有功能
+
+在已批准的实施、续作和整改范围内，按[原有逻辑恢复规则](references/common.md#原有逻辑恢复)直接补齐遗漏、纠正实现偏差，无需再确认。不得据此改变已确认的业务策略。
+
 ## 环境与入口
 
 以本技能目录为 S。调用时在 S 下执行 `python3 -B scripts/workflow_version.py check`，离线继续。发现新版本时展示名称、版本、摘要，仅在用户确认更新后执行 `python3 -B scripts/workflow_version.py update --commit <返回的完整提交号> --confirm` 并重读说明。本地修改保留。手动检查加 --force，明确要求回滚才执行 rollback --confirm。该检查只针对工作流仓库。未经要求不检查原产品远端。

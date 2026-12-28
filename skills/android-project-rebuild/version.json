@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
-  "notes": "关闭自动触发，请用 $android-project-rebuild 显式调用。",
+  "version": "1.2.2",
+  "notes": "原有功能遗漏和实现偏差按已确认基准直接恢复，记录依据及回归结果，业务策略变更仍需确认。",
   "files": {
-    "SKILL.md": "28776aedff1640431a39e15c968ef10a84f9f2f5978cd5aed7a17438e1362be6",
+    "SKILL.md": "431ec30506f40ecff3e82ea4c261fcdc132abd88dc2a6478888f74dfcd24e24f",
     "references/permissions.md": "3f1b422be179f8dce0a2a63b7a77ab44e6716ab764d7c7f2316435f32aa89c95",
-    "references/visual.md": "f91dd874050370ca8f146c90cd8faa7dd304b5665106e1ad0525256913ed2a56",
+    "references/visual.md": "72b68b1b247609eb213aced550cb6770b60c6b83f776c5a2f8c89afe3fd831dd",
     "references/architecture.md": "580e067eafdd482ab45a61a1f28845169640da53191a8405ff92d629cfc375dc",
-    "references/common.md": "259d444bbfc68718544b11af4019e5c2c224b125dd5185e203414665b62dd2ae",
+    "references/common.md": "d63f6e44854d177c3947d3af208ef4231d52f0c19adfb48ac2218735b87e7345",
     "references/commercial.md": "dd5a2b2c1f7c984b5803bda66fa13b47e93fdefbdd5a74c59f886e7f5118c085",
     "references/rewrite.md": "c6d76bf5a69423fbb8025a7b62c437c5c662d5010fd5e77fbf9d7b2753a6a6da",
     "references/testing.md": "be47decb76035dd44a9ce804da137466537586db517942787483267e7bfc4061",
@@ -27,7 +27,7 @@
     "scripts/evidence.py": "cf8200ec9f8db9842880990a87aad1cb275f88b5874f7b390babf5a317fc4b51",
     "scripts/apk_check.py": "585188c126ec549a85d4565834e6a934a1f900db21e804d190d96f2caad5457b",
     "scripts/preflight.py": "b83091cd0547c33602b8b27f18ef668705319144e09d6888b694f8823f86d8bd",
-    "templates/module.md": "fca717727a3a68c89397cdf4ecd200faa45a67c1e0638f353c1d18aa51ed350f",
+    "templates/module.md": "b98878533fbaaa72ce4b0333106626721cebeb79c1d38f5f7250dc4a05fef769",
     "templates/development-state.json": "21c17973776f24dd464e8e4d28c6cff8e14c369a324942ce8aeea7046292d155",
     "templates/brief.md": "6eb5d033fbc598047f2d3e06141e55a1f8a18dc0abfac8de91547c041d327e04"
   }
