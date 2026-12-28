@@ -42,7 +42,7 @@ Skill 1–5 均需显式调用。启动阶段时输入 `$` 选择对应技能，
 
 Skill 1–5 独立管理版本。每天首次调用时检查 GitHub main，有新版时由 Codex 展示更新内容并询问。确认后备份、安装并重新读取说明。未确认、网络不可用或发现本地修改时保留本地版。需安装 Git 并能访问仓库。
 
-随时可以告诉 Codex「立即检查 Skill 2 的更新」或「把 Skill 3 回滚到上次备份」。检查记录和备份在 `~/.local/share/RefactorAndroidWorkflow/`，按技能和安装路径隔离。
+随时可以告诉 Codex「使用 $figma-ai-redesign 立即检查更新」或「使用 $figma-design-self-check 回滚到上次备份」。检查记录和备份在 `~/.local/share/RefactorAndroidWorkflow/`，按技能和安装路径隔离。
 
 ## 开发侧使用指南
 
